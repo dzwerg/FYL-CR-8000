@@ -1,8 +1,8 @@
 # FYL CR-8000 · DATENZWERGS EDELSCHROTT
 Kostenlose, unabhängige Interpretation zweier Rhythmusmaschinen von 1981.
-Entwicklungsstand 0.2. Keine Samples, ROMs oder Online-Dienste im Instrument.
+Entwicklungsstand 0.3. Keine Samples, ROMs oder Online-Dienste im Instrument.
 
-## Web spielen
+## [Web spielen](https://dzwerg.github.io/FYL-CR-8000/)
 Im Projektordner `python3 -m http.server 8021 --directory web` starten und
 http://localhost:8021/ aufrufen. Nach dem ersten vollständigen Laden offline nutzbar.
 Start spielt das ausgewählte Pattern. Pads spielen und wählen die Stimme,
@@ -16,7 +16,7 @@ MIDI-Import übernimmt die ersten 32 Schritte (SMF 0/1 mit PPQ, quantisiert).
 WAV-Loop und Stems umfassen das aktuelle Pattern, Kit enthält Einzelschläge.
 
 ## Native Vorschau
-Linux x86_64, Host-Editor mit 65 Parametern, Stereo, MIDI Note On.
+DPF, 65 Klang- und Transportparameter, Stereo, MIDI Note On.
 Im Host **Sequencer** einschalten, um ohne MIDI-Noten zu spielen.
 Pattern 1 bis 5 wählt Kupfer, Nachtbus, Kieswerk, Intro oder Fill-in.
 Alle fünf laufen als 32-Step-Schleifen mit eigener Uhr (33–375 BPM).
@@ -24,8 +24,12 @@ Tempo und Swing steuern das Timing, Tolerance, Age, Hum und Supply die Schaltung
 Beim Wechsel läuft die Schrittposition weiter. Aus- und Einschalten startet bei Schritt 1.
 Die ersten 57 Parameter sind unverändert. Beim Öffnen einer neuen Instanz
 ist der Sequencer ausgeschaltet. MIDI-Noten bleiben im laufenden Betrieb spielbar.
-Schritteditor, Song, automatischer Fill-Rücksprung und Dateioperationen gibt es bisher
-nur im Web. Eine Synchronisierung zum DAW-Transport fehlt noch.
+Der zusätzliche WebView-Editor verwendet HTML und CSS der Webversion.
+Die fünf Pattern werden als 160 weitere Parameter gesichert. Song und
+Fill-Rücksprung benötigen das geöffnete Editorfenster. Aufnahme, MIDI Learn,
+externe Clock und DAW-Sync fehlen im Editor, Dateidialoge sind hostabhängig.
+Der Linux-Editor benötigt eine verfügbare WebKitGTK- oder Qt-WebEngine-Laufzeit.
+Für die einfache Version ohne WebView bleibt der Host-Editor verfügbar.
 
 Stimmen in Parameterreihenfolge und MIDI-Noten:
 
@@ -46,3 +50,37 @@ Zig 0.13.0 für WASM und ARM-Objekte, GNU C++ und Make für Linux.
 Paketbau benötigt clap-validator und pluginval im PATH. Für browser_test.py
 Python Playwright mit Chromium bereitstellen.
 Siehe HANDOFF.md für Prüfgrenzen, LICENSES.md für Herkunft und DSP-RESEARCH.md für Messwerte.
+
+
+## Desktop-Editor bauen
+DPF wie oben auschecken, dann im Projektordner ausführen.
+
+    git -C DPF submodule update --init --recursive
+    make -C native EDITOR_WEB=1 -j3 all
+    python3 native/editor.py
+    python3 native/test_editor.py
+
+Unter bin/editor liegen die Bundles samt lokalen Ressourcen. Den vollständigen
+Ordner behalten. Der Chromium-Test simuliert die JavaScript-Schnittstelle des
+Hosts. Für den Standalone-Build wird JACK benötigt.
+
+## Hardware-Kandidaten
+**MPC** · Der Reiter GROOVE spielt die 14 Instrumente per Fingertipp.
+KIT A–D steuern Pegel, Panorama, Ton und Decay. In STEPS eine der
+16 Spuren wählen und Pattern 1 bearbeiten, inklusive Accent und Flam.
+Pattern 2–5 sind feste Rhythmen. Die Tasten werden aus dem Web-DOM
+gerendert, die Fader und Q-Links stammen aus dem inMusic-SDK.
+Für den Build das [SDK](https://github.com/inmusic-software/mpc-plugin-builder-sdk)
+auf die Revision aus LICENSES.md setzen. MPC_SDK auf dessen absolutes Verzeichnis
+und ZIG auf Zig 0.17.1 setzen, dann `sh mpc/build.sh`. Das ZIP in mpc/dist
+enthält beide Architekturen. Bei Designänderungen vor dem Build
+`python hardware.py` und `python mpc/steps.py` mit Playwright, Chromium
+und Pillow ausführen.
+
+**Move** · Schwung Sound Generator v2 ohne eigene Grafik. Die Hauptseite
+enthält Transport, Pattern 1–5 und Klangcharakter. Ein Treffer fokussiert
+die Seite der Stimme mit vier Reglern. Die Schrittfolgen sind fest.
+`sh move/build.sh` mit Zig 0.13 erzeugt build/fyl-cr-8000-move.tar.gz.
+
+Beide Kandidaten sind ohne Gerätetest. Datei- und Songfunktionen der Webversion
+sind auf diesen Geräten noch offen. iOS und OP-1 sind zurückgestellt.

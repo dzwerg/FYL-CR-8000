@@ -1,0 +1,371 @@
+{
+  "kit": "amber",
+  "pages": [
+    {
+      "name": "GROOVE",
+      "background": "panel.png",
+      "controls": [
+        {
+          "param": "CR-8000",
+          "widget": "switch"
+        },
+        {
+          "param": "Sequencer",
+          "widget": "switch"
+        },
+        {
+          "param": "Pattern",
+          "widget": "fader"
+        },
+        {
+          "param": "Tempo",
+          "widget": "fader"
+        },
+        {
+          "param": "Swing",
+          "widget": "fader"
+        },
+        {
+          "param": "Tolerance",
+          "widget": "fader"
+        },
+        {
+          "param": "Age",
+          "widget": "fader"
+        },
+        {
+          "param": "Hum",
+          "widget": "fader"
+        },
+        {
+          "param": "Supply",
+          "widget": "fader"
+        }
+      ]
+    },
+    {
+      "name": "KIT A",
+      "background": "panel.png",
+      "controls": [
+        {
+          "param": "Bass Level",
+          "widget": "fader"
+        },
+        {
+          "param": "Bass Pan",
+          "widget": "fader"
+        },
+        {
+          "param": "Bass Tone",
+          "widget": "fader"
+        },
+        {
+          "param": "Bass Decay",
+          "widget": "fader"
+        },
+        {
+          "param": "Snare Level",
+          "widget": "fader"
+        },
+        {
+          "param": "Snare Pan",
+          "widget": "fader"
+        },
+        {
+          "param": "Snare Tone",
+          "widget": "fader"
+        },
+        {
+          "param": "Snare Decay",
+          "widget": "fader"
+        },
+        {
+          "param": "Tom-L Level",
+          "widget": "fader"
+        },
+        {
+          "param": "Tom-L Pan",
+          "widget": "fader"
+        },
+        {
+          "param": "Tom-L Tone",
+          "widget": "fader"
+        },
+        {
+          "param": "Tom-L Decay",
+          "widget": "fader"
+        },
+        {
+          "param": "Tom-H Level",
+          "widget": "fader"
+        },
+        {
+          "param": "Tom-H Pan",
+          "widget": "fader"
+        },
+        {
+          "param": "Tom-H Tone",
+          "widget": "fader"
+        },
+        {
+          "param": "Tom-H Decay",
+          "widget": "fader"
+        }
+      ]
+    },
+    {
+      "name": "KIT B",
+      "background": "panel.png",
+      "controls": [
+        {
+          "param": "CongaL Level",
+          "widget": "fader"
+        },
+        {
+          "param": "CongaL Pan",
+          "widget": "fader"
+        },
+        {
+          "param": "CongaL Tone",
+          "widget": "fader"
+        },
+        {
+          "param": "CongaL Decay",
+          "widget": "fader"
+        },
+        {
+          "param": "CongaM Level",
+          "widget": "fader"
+        },
+        {
+          "param": "CongaM Pan",
+          "widget": "fader"
+        },
+        {
+          "param": "CongaM Tone",
+          "widget": "fader"
+        },
+        {
+          "param": "CongaM Decay",
+          "widget": "fader"
+        },
+        {
+          "param": "CongaH Level",
+          "widget": "fader"
+        },
+        {
+          "param": "CongaH Pan",
+          "widget": "fader"
+        },
+        {
+          "param": "CongaH Tone",
+          "widget": "fader"
+        },
+        {
+          "param": "CongaH Decay",
+          "widget": "fader"
+        },
+        {
+          "param": "Bell Level",
+          "widget": "fader"
+        },
+        {
+          "param": "Bell Pan",
+          "widget": "fader"
+        },
+        {
+          "param": "Bell Tone",
+          "widget": "fader"
+        },
+        {
+          "param": "Bell Decay",
+          "widget": "fader"
+        }
+      ]
+    },
+    {
+      "name": "KIT C",
+      "background": "panel.png",
+      "controls": [
+        {
+          "param": "Claves Level",
+          "widget": "fader"
+        },
+        {
+          "param": "Claves Pan",
+          "widget": "fader"
+        },
+        {
+          "param": "Claves Tone",
+          "widget": "fader"
+        },
+        {
+          "param": "Claves Decay",
+          "widget": "fader"
+        },
+        {
+          "param": "Rim Level",
+          "widget": "fader"
+        },
+        {
+          "param": "Rim Pan",
+          "widget": "fader"
+        },
+        {
+          "param": "Rim Tone",
+          "widget": "fader"
+        },
+        {
+          "param": "Rim Decay",
+          "widget": "fader"
+        },
+        {
+          "param": "Cymbal Level",
+          "widget": "fader"
+        },
+        {
+          "param": "Cymbal Pan",
+          "widget": "fader"
+        },
+        {
+          "param": "Cymbal Tone",
+          "widget": "fader"
+        },
+        {
+          "param": "Cymbal Decay",
+          "widget": "fader"
+        },
+        {
+          "param": "Closed Level",
+          "widget": "fader"
+        },
+        {
+          "param": "Closed Pan",
+          "widget": "fader"
+        },
+        {
+          "param": "Closed Tone",
+          "widget": "fader"
+        },
+        {
+          "param": "Closed Decay",
+          "widget": "fader"
+        }
+      ]
+    },
+    {
+      "name": "KIT D",
+      "background": "panel.png",
+      "controls": [
+        {
+          "param": "Open Level",
+          "widget": "fader"
+        },
+        {
+          "param": "Open Pan",
+          "widget": "fader"
+        },
+        {
+          "param": "Open Tone",
+          "widget": "fader"
+        },
+        {
+          "param": "Open Decay",
+          "widget": "fader"
+        },
+        {
+          "param": "Clap Level",
+          "widget": "fader"
+        },
+        {
+          "param": "Clap Pan",
+          "widget": "fader"
+        },
+        {
+          "param": "Clap Tone",
+          "widget": "fader"
+        },
+        {
+          "param": "Clap Decay",
+          "widget": "fader"
+        },
+        {
+          "param": "CR-8000",
+          "widget": "switch"
+        },
+        {
+          "param": "Sequencer",
+          "widget": "switch"
+        },
+        {
+          "param": "Pattern",
+          "widget": "fader"
+        },
+        {
+          "param": "Tempo",
+          "widget": "fader"
+        },
+        {
+          "param": "Swing",
+          "widget": "fader"
+        },
+        {
+          "param": "Tolerance",
+          "widget": "fader"
+        },
+        {
+          "param": "Age",
+          "widget": "fader"
+        },
+        {
+          "param": "Hum",
+          "widget": "fader"
+        }
+      ]
+    },
+    {
+      "name": "STEPS",
+      "background": "pattern.png",
+      "controls": [
+        {
+          "param": "Sequencer",
+          "widget": "switch"
+        },
+        {
+          "param": "Pattern",
+          "widget": "fader"
+        },
+        {
+          "param": "Tempo",
+          "widget": "fader"
+        },
+        {
+          "param": "Swing",
+          "widget": "fader"
+        },
+        {
+          "param": "Tolerance",
+          "widget": "fader"
+        },
+        {
+          "param": "Age",
+          "widget": "fader"
+        },
+        {
+          "param": "Hum",
+          "widget": "fader"
+        },
+        {
+          "param": "Supply",
+          "widget": "fader"
+        }
+      ]
+    }
+  ],
+  "style": {
+    "background": "ff292c2b",
+    "text": "ffeee5cf",
+    "accent": "ffeb632f",
+    "muted": "ffdbcfae"
+  }
+}

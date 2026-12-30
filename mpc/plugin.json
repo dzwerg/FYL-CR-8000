@@ -1,0 +1,8 @@
+{
+ "name":"FYL CR-8000","manufacturer":"dzwerg","version":"0.3.0",
+ "format":"vst2","kind":"instrument","uid":"Fyl8",
+ "numInputs":0,"numOutputs":2,"category":"Drums",
+ "file32":"VST/fyl-arm32.so","file64":"VST/fyl-arm64.so",
+ "description":"DATENZWERGS EDELSCHROTT - 14 circuit-inspired drum voices",
+ "license":"Freeware"
+}

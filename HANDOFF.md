@@ -51,3 +51,11 @@ Linux-Build, CLAP-Host, Chromium-Brückentest mit Testhost und CLAP-Validator
 bestanden (33/0/10, Warnung bei Zustandsbytes). pluginval 5 meldete SUCCESS,
 aber der DPF-Editorprozess fand keine systemweit installierte WebView.
 Damit ist die GUI im echten Host hier nicht abgenommen. Keine Releasefreigabe.
+
+MPC 0.3. Beide ARM-Bibliotheken und Linux-Testbibliothek mit SDK 1.2
+und Zig 0.17.1 gebaut. host_sim 19/19, Zustand mit 591 Parametern
+bytegleich wiederhergestellt. SDK --strict ohne Fehler/Warnungen.
+6 Reiter, 16 lokale Spuransichten im Steps-Reiter. SDK-Vorschau ohne Befund.
+Move und MPC auf Hardware ungeprüft, keine Installation und kein Hardware-Release.
+Pages-Abruf mit curl: alle zehn Dateien bytegleich zum lokalen Webtest.
+Chromium in der Cloud meldete beim direkten HTTPS-Aufruf ERR_CERT_AUTHORITY_INVALID.
