@@ -50,12 +50,15 @@ struct Instrument {
       *fields[i - 59] = x;
     }
   }
-  void note(int n, int velocity) {
+  static int defaultNote(int voice) {
     constexpr int notes[] = {36, 38, 45, 50, 64, 63, 62,
                              56, 75, 37, 49, 42, 46, 39};
+    return notes[voice];
+  }
+  void note(int n, int velocity) {
     if (velocity > 0)
       for (int j = 0; j < 14; j++)
-        if (notes[j] == n)
+        if (defaultNote(j) == n)
           e.hit(j, velocity / 127.f);
   }
   void silence() {

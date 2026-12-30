@@ -112,3 +112,11 @@ Stopp, Neustart, Position 16 und 8 Viertel). WebView-Brücke in Chromium,
 VST3 pluginval Stufe 5 erfolgreich, CLAP 33 bestanden, 1 Warnung, 10 übersprungen.
 Offen sind reale DAW-Projekte, andere Taktarten, Vorlauf und Tempo-Rampen
 innerhalb eines Blocks. Nächste Schritte MIDI Learn und externe MIDI-Clock.
+
+MIDI Learn im Desktop-Entwicklungsstand. Parameter 262–275 sind MIDI-Noten,
+276 meldet den letzten Anschlag mit umlaufendem Zähler. Linux-CLAP mit und
+ohne WebView-Bundle prüft Stummschaltung der alten Note, Anschlag auf neuer
+Note, Velocity null und Wiederholung. Chromium mit DPF-Testbrücke prüft
+Notentausch, Undo, reservierte Tasten und vom Host geänderte Zuordnung.
+DSP-Tests, pluginval Stufe 5 und CLAP-Validator bestanden (1 Warnung, 10
+übersprungen). Kein physisches MIDI-Gerät getestet. Nächster Schritt Clock.

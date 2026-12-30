@@ -22,8 +22,11 @@ class FYL : public Plugin, private Instrument {
     Order,
     Current = Order + 32,
     HostSync,
+    NoteMap,
+    NoteEvent = NoteMap + 14,
     Count
   };
+  int mapping[14]{}, noteEvent = 0;
   bool follow = false, rolling = false;
   double expected = -1, lastTempo = 0;
   void syncBlock(uint32_t frames) {
@@ -99,6 +102,8 @@ class FYL : public Plugin, private Instrument {
 
 public:
   FYL() : Plugin(Count, 0, 0) {
+    for (int i = 0; i < 14; i++)
+      mapping[i] = defaultNote(i);
     for (int b = 0; b < 5; b++)
       for (int r = 0; r < 16; r++)
         banks[b][r] = factoryRow(b, r);
@@ -108,6 +113,18 @@ public:
   const char *getLicense() const override { return "Freeware"; }
   uint32_t getVersion() const override { return d_version(0, 3, 0); }
   void initParameter(uint32_t i, Parameter &p) override {
+    if (i >= NoteMap) {
+      char key[32];
+      snprintf(key, sizeof key, "midi_note_%u", i - NoteMap + 1);
+      p.name = p.symbol = i == NoteEvent ? "NoteEvent" : key;
+      p.hints = kParameterIsInteger |
+                (i == NoteEvent ? kParameterIsOutput | kParameterIsHidden
+                                : kParameterIsAutomatable);
+      p.ranges.min = 0;
+      p.ranges.max = i == NoteEvent ? 65535 : 127;
+      p.ranges.def = getParameterValue(i);
+      return;
+    }
     if (i == HostSync) {
       p.name = p.symbol = "HostSync";
       p.hints = kParameterIsBoolean | kParameterIsAutomatable;
@@ -180,6 +197,10 @@ public:
   float getParameterValue(uint32_t i) const override {
     if (i >= Count)
       return 0;
+    if (i == NoteEvent)
+      return noteEvent;
+    if (i >= NoteMap)
+      return mapping[i - NoteMap];
     if (i == HostSync)
       return follow;
     if (i == Current)
@@ -211,6 +232,11 @@ public:
                         : c.length;
   }
   void setParameterValue(uint32_t i, float x) override {
+    if (i >= NoteMap) {
+      if (i < NoteEvent && x >= 0 && x <= 127)
+        mapping[i - NoteMap] = int(x + .5f);
+      return;
+    }
     if (i == HostSync) {
       if (follow != (x >= .5f)) {
         follow = x >= .5f;
@@ -283,8 +309,15 @@ public:
             variation = true;
             selectBank(m.data[1] - 21);
             e.start();
-          } else
-            note(m.data[1], m.data[2]);
+          } else if (m.data[1] < 128) {
+            // Preserve repeated strikes of the same key across UI updates.
+            noteEvent = ((noteEvent + 128) & 0xff80) | m.data[1];
+            for (int voice = 0; voice < 14; voice++)
+              if (mapping[voice] == m.data[1]) {
+                e.hit(voice, m.data[2] / 127.f);
+                break;
+              }
+          }
         }
       }
       if (e.playing && e.step == 31 && e.remaining <= 0 &&

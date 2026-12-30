@@ -65,7 +65,7 @@ int main(int argc, char **argv) {
   // Exercise real CLAP parameter IDs, independent of plugin enumeration order.
   auto params = static_cast<const clap_plugin_params_t *>(
       p->get_extension(p, CLAP_EXT_PARAMS));
-  assert(params && params->count(p) == 262);
+  assert(params && params->count(p) == 277);
   auto set = [&](unsigned index, double value) {
     clap_param_info_t info{};
     assert(params->get_info(p, index, &info));
@@ -178,6 +178,25 @@ int main(int argc, char **argv) {
   assert(render(5) == 0);
   set(57, 0);
   set(261, 0);
+  set(262, 81);
+  auto strike = [&](int n, int velocity) {
+    ev.data[1] = n;
+    ev.data[2] = velocity;
+    in.ctx = &ev;
+    assert(p->process(p, &q) != CLAP_PROCESS_ERROR);
+    clap_param_info_t info{};
+    double value = 0;
+    assert(params->get_info(p, 276, &info) &&
+           params->get_value(p, info.id, &value));
+    return int(value);
+  };
+  int old = strike(36, 100);
+  assert(render(2) == 0);
+  assert(strike(81, 0) == old && render(2) == 0);
+  int learned = strike(81, 100);
+  assert((learned & 127) == 81 && render(2) > 0);
+  assert(strike(81, 100) != learned);
+  set(262, 36);
   p->stop_processing(p);
   p->deactivate(p);
   p->destroy(p);
