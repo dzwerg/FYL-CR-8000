@@ -6,7 +6,7 @@
 #include <dlfcn.h>
 #include <initializer_list>
 int main(int argc, char **argv) {
-  const char *path = argc>1?argv[1]:"./bin/FYL-CR-8000.clap";
+  const char *path = argc > 1 ? argv[1] : "./bin/FYL-CR-8000.clap";
   auto lib = dlopen(path, RTLD_NOW);
   assert(lib);
   auto entry = (const clap_plugin_entry_t *)dlsym(lib, "clap_entry");
@@ -65,7 +65,7 @@ int main(int argc, char **argv) {
   // Exercise real CLAP parameter IDs, independent of plugin enumeration order.
   auto params = static_cast<const clap_plugin_params_t *>(
       p->get_extension(p, CLAP_EXT_PARAMS));
-  assert(params && params->count(p) == 226);
+  assert(params && params->count(p) == 261);
   auto set = [&](unsigned index, double value) {
     clap_param_info_t info{};
     assert(params->get_info(p, index, &info));
@@ -117,6 +117,41 @@ int main(int argc, char **argv) {
     render(500);
     assert(render(2) == 0);
   }
+  auto current = [&] {
+    clap_param_info_t info{};
+    double value = 0;
+    assert(params->get_info(p, 260, &info));
+    assert(params->get_value(p, info.id, &value));
+    return int(value);
+  };
+  // 32 sixteenths at 240 BPM = 96000 frames = 750 blocks.
+  for (int i = 65; i < 97; i++)
+    set(i, 0);
+  set(227, 2);
+  set(228, 1);
+  set(229, 2);
+  set(226, 1);
+  set(57, 1);
+  assert(render(750) == 0 && current() == 1);
+  assert(render(1) > 0 && current() == 2);
+  set(226, 1); // Repeated automation must not rewind the song.
+  render(749);
+  assert(current() == 2);
+  render(1);
+  assert(current() == 1);
+  for (int n : {24, 25}) {
+    ev.header.time = 0;
+    ev.data[1] = n;
+    in.ctx = &ev;
+    assert(p->process(p, &q) != CLAP_PROCESS_ERROR);
+    render(749);
+    assert(current() == n - 20);
+    render(1);
+    assert(current() == 1);
+  }
+  set(226, 0);
+  assert(current() == 5);
+  set(57, 0);
   p->stop_processing(p);
   p->deactivate(p);
   p->destroy(p);
