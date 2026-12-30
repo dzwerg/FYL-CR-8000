@@ -10,6 +10,12 @@ $("sync").onclick=()=>{
   displaySync();
   flush();
 };
+function armLearn(on) {
+  learning=on;
+  $("learn").classList.toggle("on",on);
+  $("learn").textContent=on?"Note …":"MIDI Learn";
+}
+$("learn").onclick=()=>armLearn(!learning && selected<14);
 function snapshot() {
   const values = [...s.channels.flat(), +s.modern, +running, s.bank + 1, ...s.global];
   for (const bank of s.banks)
@@ -19,6 +25,7 @@ function snapshot() {
   values.push(+song,sequence.length);
   for(let i=0;i<32;i++)values.push((sequence[i]??0)+1);
   values[261]=+hostSync;
+  values.push(...s.notes);
   return values;
 }
 let last = snapshot();
@@ -35,7 +42,8 @@ function flush() {
 }
 function post(d) {
   if (d.hit) {
-    const n = [36,38,45,50,64,63,62,56,75,37,49,42,46,39][d.hit[0]];
+    armLearn(false);
+    const n = s.notes[d.hit[0]];
     window.sendNote(0,n,Math.round(127*d.hit[1]));
     window.sendNote(0,n,0);
   }
@@ -46,6 +54,26 @@ const update = flush;
 async function audio() {}
 let pendingDraw=false;
 window.parameterChanged = (i,value) => {
+  if(i===276){
+    if(!learning || selected>=14)return;
+    const n=Math.round(value)&127;
+    if(n===24 || n===25){
+      $("msg").textContent="24/25 · Intro / Fill";
+      return;
+    }
+    remember();
+    const old=s.notes.indexOf(n);
+    if(old>=0)s.notes[old]=s.notes[selected];
+    s.notes[selected]=n;
+    armLearn(false);
+    $("msg").textContent=names[selected]+" · MIDI "+n;
+    flush();
+    return;
+  }
+  if(i>=262 && i<276){
+    last[i]=s.notes[i-262]=Math.round(value);
+    return;
+  }
   if (i===225) {
     steps.forEach((b,j)=>b.classList.toggle("now",j===value-1));
     return;

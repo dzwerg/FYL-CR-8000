@@ -113,3 +113,13 @@ Für die beiden App-ZIPs gilt APPS-SHA256SUMS, für die übrigen Archive SHA256S
 
 ### MPC-Vorschau aus dem SDK
 [Groove und Pads](docs/MPC-Groove.png) · [32-Step-Editor](docs/MPC-Steps.png)
+
+### MIDI Learn im Desktop-Entwicklungsstand
+
+Pad auswählen, MIDI Learn drücken und eine einzelne Note am Host-Eingang
+spielen. Der Editor übernimmt den zuletzt gemeldeten Anschlag. Ab dem
+nächsten Anschlag gilt die Zuordnung auch bei geschlossenem Editor.
+Bereits belegte Noten werden getauscht. Undo macht den Tausch rückgängig.
+Die Zuordnung gehört zum Preset und wird für MIDI-Dateien verwendet.
+24 und 25 sind beim Lernen für Intro und Fill gesperrt. Bei Web-Presets
+mit diesen Noten haben im laufenden Sequencer Intro und Fill Vorrang.
