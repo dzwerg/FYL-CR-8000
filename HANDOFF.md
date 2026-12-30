@@ -59,3 +59,6 @@ bytegleich wiederhergestellt. SDK --strict ohne Fehler/Warnungen.
 Move und MPC auf Hardware ungeprüft, keine Installation und kein Hardware-Release.
 Pages-Abruf mit curl: alle zehn Dateien bytegleich zum lokalen Webtest.
 Chromium in der Cloud meldete beim direkten HTTPS-Aufruf ERR_CERT_AUTHORITY_INVALID.
+
+Windows-Job 163612289183 kompilierte, scheiterte danach an cp1252 beim
+Einlesen der Webressourcen. Der Generator verwendet jetzt explizit UTF-8.

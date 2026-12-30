@@ -39,7 +39,7 @@ jobs:
       - uses: msys2/setup-msys2@v2
         with:
           msystem: MINGW64
-          install: make mingw-w64-x86_64-gcc
+          install: make mingw-w64-x86_64-gcc mingw-w64-x86_64-pkgconf
       - shell: msys2 {0}
         run: |
           g++ -O3 test.cpp -o check.exe
