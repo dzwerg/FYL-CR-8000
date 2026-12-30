@@ -18,14 +18,30 @@ jobs:
           ./check
           make -C native EDITOR_WEB=1 -j3 vst3 au jack CLANG=true MACOS=true CXX="clang++ -arch x86_64 -arch arm64" CC="clang -arch x86_64 -arch arm64"
           python3 native/editor.py
-          for file in bin/editor/*/Contents/MacOS/FYL-CR-8000; do
-            lipo -verify_arch x86_64 arm64 "$file"
+          for ext in app component vst3; do
+            bundle="bin/editor/FYL-CR-8000.$ext"
+            test -s "$bundle/Contents/Resources/index.html"
+            lipo "$bundle/Contents/MacOS/FYL-CR-8000" -verify_arch x86_64 arm64
+            codesign --force --sign - "$bundle"
+            codesign --verify "$bundle"
           done
           tar czf mac-development.tar.gz bin notices README.md LICENSES.md
       - uses: actions/upload-artifact@v4
         with:
           name: mac-development
           path: mac-development.tar.gz
+      - name: Validate AUv2 on ephemeral macOS runner
+        run: |
+          mkdir -p "$HOME/Library/Audio/Plug-Ins/Components"
+          cp -R bin/editor/FYL-CR-8000.component "$HOME/Library/Audio/Plug-Ins/Components/"
+          auval -v aumu Fyl8 Dzwg
+      - name: Validate VST3 on macOS
+        if: always() && hashFiles('mac-development.tar.gz') != ''
+        run: |
+          curl -fsSL https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_macOS.zip -o pv.zip
+          echo "3c4c533bda0c5059eea3ddaea752d757ee2025041f0f47e6bcb0e87f6082b29f  pv.zip" | shasum -a 256 -c -
+          ditto -x -k pv.zip .
+          pluginval.app/Contents/MacOS/pluginval --strictness-level 5 --validate "$PWD/bin/editor/FYL-CR-8000.vst3"
   windows:
     runs-on: windows-latest
     steps:
@@ -54,3 +70,11 @@ jobs:
             notices
             README.md
             LICENSES.md
+
+      - name: Validate VST3 on Windows
+        shell: bash
+        run: |
+          curl -fsSL https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Windows.zip -o pv.zip
+          echo "c08e61ce3b96db41636f8ec7e76f4c7e2c13ebdac7fa1b5a1f52b4f32ec715ab  pv.zip" | sha256sum -c -
+          unzip pv.zip
+          ./pluginval.exe --strictness-level 5 --validate "$PWD/bin/editor/FYL-CR-8000.vst3"

@@ -21,10 +21,12 @@ jobs:
           build/cltest
           git -C DPF submodule update --init --recursive
           sudo apt-get update
-          sudo apt-get install -y libx11-dev libxext-dev libxrandr-dev libxcursor-dev libwebkit2gtk-4.1-0
-          make -C native EDITOR_WEB=1 -j3 all
+          sudo apt-get install -y libx11-dev libxext-dev libxrandr-dev libxcursor-dev libwebkit2gtk-4.1-0 libsdl2-dev xvfb xauth xdotool
+          make -C native EDITOR_WEB=1 HAVE_RTAUDIO=false -j3 all
           python native/editor.py
           build/cltest bin/editor/FYL-CR-8000.clap/FYL-CR-8000.clap
+          python -m pip install pillow
+          SDL_AUDIODRIVER=dummy xvfb-run -a python native/standalone_test.py
       - uses: actions/upload-artifact@v4
         with:
           name: linux-development

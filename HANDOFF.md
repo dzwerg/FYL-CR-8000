@@ -62,3 +62,9 @@ Chromium in der Cloud meldete beim direkten HTTPS-Aufruf ERR_CERT_AUTHORITY_INVA
 
 Windows-Job 163612289183 kompilierte, scheiterte danach an cp1252 beim
 Einlesen der Webressourcen. Der Generator verwendet jetzt explizit UTF-8.
+
+Windows-Editor-Build 163613334933 erfolgreich. Mac 163613335383 baute
+die drei Bundles, danach Fehler bei lipo (Eingabepfad vor -verify_arch
+erforderlich). CI prüft nun jede Architektur, Ad-hoc-Signatur, AUv2
+und Desktop-VST3. Linux prüft die Standalone-Transporttaste mit Xvfb und
+Dummy-Audio. Hardware-CI 52852366964 erfolgreich, kein physischer Test.
