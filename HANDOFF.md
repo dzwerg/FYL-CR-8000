@@ -42,3 +42,12 @@ mit zwei -arch-Flags. CLANG und MACOS nun explizit gesetzt. CI-Nachweis offen.
 Move: Schwung Sound Generator v2 ohne eigene Grafik, 16 vorab reservierte Instanzen,
 65 Parameter, Fokus per Schlag und serialisierter Zustand. Hosttest auf x86_64
 plus ARM64 ELF-Prüfung, kein Move-Gerätetest. sh move/build.sh mit Zig 0.13.
+
+Desktop 0.3. make -C native EDITOR_WEB=1 all, dann python native/editor.py.
+Eigenständiges HTML mit Web-CSS, Pad-MIDI und 5 × 16 × 32 editierbaren Bits.
+226 Parameter inklusive 160 versteckter 16-Bit-Hälften und Ausgabe Step.
+Songwechsel und Fill-Rücksprung hängen am geöffneten Editor. Kein DAW-Sync.
+Linux-Build, CLAP-Host, Chromium-Brückentest mit Testhost und CLAP-Validator
+bestanden (33/0/10, Warnung bei Zustandsbytes). pluginval 5 meldete SUCCESS,
+aber der DPF-Editorprozess fand keine systemweit installierte WebView.
+Damit ist die GUI im echten Host hier nicht abgenommen. Keine Releasefreigabe.

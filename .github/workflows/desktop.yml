@@ -12,11 +12,13 @@ jobs:
           repository: DISTRHO/DPF
           ref: b2db699be0a10fb06690313ac5e097bfb4fe5d66
           path: DPF
+          submodules: recursive
       - run: |
           c++ -std=c++17 -O3 test.cpp -o check
           ./check
-          make -C native -j3 vst3 au jack CLANG=true MACOS=true CXX="clang++ -arch x86_64 -arch arm64" CC="clang -arch x86_64 -arch arm64"
-          for file in bin/*/Contents/MacOS/FYL-CR-8000; do
+          make -C native EDITOR_WEB=1 -j3 vst3 au jack CLANG=true MACOS=true CXX="clang++ -arch x86_64 -arch arm64" CC="clang -arch x86_64 -arch arm64"
+          python3 native/editor.py
+          for file in bin/editor/*/Contents/MacOS/FYL-CR-8000; do
             lipo -verify_arch x86_64 arm64 "$file"
           done
           tar czf mac-development.tar.gz bin notices README.md LICENSES.md
@@ -33,6 +35,7 @@ jobs:
           repository: DISTRHO/DPF
           ref: b2db699be0a10fb06690313ac5e097bfb4fe5d66
           path: DPF
+          submodules: recursive
       - uses: msys2/setup-msys2@v2
         with:
           msystem: MINGW64
@@ -41,7 +44,8 @@ jobs:
         run: |
           g++ -O3 test.cpp -o check.exe
           ./check.exe
-          make -C native -j3 vst3 jack
+          make -C native EDITOR_WEB=1 -j3 vst3 jack
+      - run: python native/editor.py
       - uses: actions/upload-artifact@v4
         with:
           name: windows-development

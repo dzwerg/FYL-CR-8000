@@ -5,8 +5,8 @@
 #include <cmath>
 #include <dlfcn.h>
 #include <initializer_list>
-int main() {
-  const char *path = "./bin/FYL-CR-8000.clap";
+int main(int argc, char **argv) {
+  const char *path = argc>1?argv[1]:"./bin/FYL-CR-8000.clap";
   auto lib = dlopen(path, RTLD_NOW);
   assert(lib);
   auto entry = (const clap_plugin_entry_t *)dlsym(lib, "clap_entry");
@@ -65,7 +65,7 @@ int main() {
   // Exercise real CLAP parameter IDs, independent of plugin enumeration order.
   auto params = static_cast<const clap_plugin_params_t *>(
       p->get_extension(p, CLAP_EXT_PARAMS));
-  assert(params && params->count(p) == 65);
+  assert(params && params->count(p) == 226);
   auto set = [&](unsigned index, double value) {
     clap_param_info_t info{};
     assert(params->get_info(p, index, &info));
@@ -96,6 +96,12 @@ int main() {
     return energy;
   };
   assert(render(2) == 0);
+  set(65, 0);
+  set(66, 32768);
+  set(224, 65535);
+  set(65, 0x1141);
+  set(66, 0x1141);
+  set(224, 0);
   set(59, 240);
   set(60, .25);
   set(61, .15);

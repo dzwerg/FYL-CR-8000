@@ -16,3 +16,7 @@ Schwung-Header move/plugin_api_v1.h aus dzwerg/schwung
 Die native MPC-Anbindung verwendet das inMusic MPC Plugin Builder SDK
 0e1866d2bb7d7527b4a1bde532aa754516bd0544, MIT (notices/MPC-SDK).
 Keine GPL-Quellen von analogBEAST-MPC übernommen.
+
+Der DPF-Editor nutzt DGL, Pugl (ISC, siehe notices/Pugl) und auf Windows
+CHOC (ISC, notices/CHOC.md). System-WebViews werden nicht mitgeliefert.
+Die Webmodule für WAV und ZIP unterliegen weiter web/LICENSE (MIT).
