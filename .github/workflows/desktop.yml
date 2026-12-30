@@ -15,7 +15,7 @@ jobs:
       - run: |
           c++ -std=c++17 -O3 test.cpp -o check
           ./check
-          make -C native -j3 vst3 au jack CXX="clang++ -arch x86_64 -arch arm64" CC="clang -arch x86_64 -arch arm64"
+          make -C native -j3 vst3 au jack CLANG=true MACOS=true CXX="clang++ -arch x86_64 -arch arm64" CC="clang -arch x86_64 -arch arm64"
           for file in bin/*/Contents/MacOS/FYL-CR-8000; do
             lipo -verify_arch x86_64 arm64 "$file"
           done

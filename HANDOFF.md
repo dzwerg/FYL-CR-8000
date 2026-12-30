@@ -34,3 +34,7 @@ fünf Patterns per Parameter, prüft Ton und Stille nach Stop. CLAP 33/0/10
 VST3 pluginval 5 SUCCESS mit bestehenden DPF-Freigabewarnungen.
 Chromium lokal inklusive Offline-Neustart erfolgreich. Native Schrittbearbeitung,
 Host-Sync und Song bleiben offen. JACK nicht im Host geprüft.
+
+Pages liefert HTTP 200. Windows-Build 163452659663 erfolgreich (kein Hosttest).
+Mac-Job 163452659930 scheiterte an -fno-gnu-unique durch DPF-Erkennung
+mit zwei -arch-Flags. CLANG und MACOS nun explizit gesetzt. CI-Nachweis offen.
