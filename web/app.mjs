@@ -33,14 +33,24 @@ const post = (d) => node?.port.postMessage(d);
 const send = (x) => midi?.outputs.forEach((o) => o.send([x]));
 const update = () => post({ state: { ...s, out: mode === 2 } });
 const pcm = (a) => Int16Array.from(a, (x) => Math.round(x * 32767));
+let audioReady;
 async function audio() {
-  if (!ctx) {
+  // REC, Start and pad presses can arrive during the same Worklet load.
+  if (!audioReady) audioReady = openAudio();
+  await audioReady;
+  await ctx.resume();
+}
+async function openAudio() {
+  try {
     ctx = new AudioContext({ latencyHint: "interactive" });
     await ctx.audioWorklet.addModule("worklet.mjs");
     node = new AudioWorkletNode(ctx, "drum", {
       processorOptions: module,
       outputChannelCount: [2],
     });
+    node.onprocessorerror = () => {
+      $("msg").textContent = "AudioWorklet angehalten";
+    };
     node.connect(ctx.destination);
     node.port.onmessage = ({ data: d }) => {
       if (d.audio) parts.push(pcm(d.audio));
@@ -60,8 +70,12 @@ async function audio() {
       }
     };
     update();
+  } catch (error) {
+    audioReady = undefined;
+    node = undefined;
+    if (ctx) await ctx.close();
+    throw error;
   }
-  await ctx.resume();
 }
 function list() {
   let a = $("order")

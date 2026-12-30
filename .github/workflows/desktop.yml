@@ -34,6 +34,13 @@ jobs:
         run: |
           mkdir -p "$HOME/Library/Audio/Plug-Ins/Components"
           cp -R bin/editor/FYL-CR-8000.component "$HOME/Library/Audio/Plug-Ins/Components/"
+          plutil -p bin/editor/FYL-CR-8000.component/Contents/Info.plist
+          killall -u "$USER" AudioComponentRegistrar || true
+          for i in {1..10}; do
+            auval -a > units.txt
+            if grep 'Fyl8' units.txt; then break; fi
+            sleep 2
+          done
           auval -v aumu Fyl8 Dzwg
       - name: Validate VST3 on macOS
         if: always() && hashFiles('mac-development.tar.gz') != ''
@@ -76,5 +83,5 @@ jobs:
         run: |
           curl -fsSL https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Windows.zip -o pv.zip
           echo "c08e61ce3b96db41636f8ec7e76f4c7e2c13ebdac7fa1b5a1f52b4f32ec715ab  pv.zip" | sha256sum -c -
-          unzip pv.zip
+          python -m zipfile -e pv.zip .
           ./pluginval.exe --strictness-level 5 --validate "$PWD/bin/editor/FYL-CR-8000.vst3"

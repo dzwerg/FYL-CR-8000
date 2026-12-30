@@ -68,3 +68,12 @@ die drei Bundles, danach Fehler bei lipo (Eingabepfad vor -verify_arch
 erforderlich). CI prüft nun jede Architektur, Ad-hoc-Signatur, AUv2
 und Desktop-VST3. Linux prüft die Standalone-Transporttaste mit Xvfb und
 Dummy-Audio. Hardware-CI 52852366964 erfolgreich, kein physischer Test.
+
+Mac Universal und pluginval 5 VST3 bestanden in 163614215634.
+auval fand die frisch kopierte Komponente noch nicht. Runner aktualisiert
+jetzt den AU-Registrar vor dem Test. Windows verwendet Python statt des auf
+Git Bash fehlenden unzip. Linux Standalone unter Xvfb mit virtuellem Audiogerät
+und Prüfung der Transportfarbe erfolgreich (163614216471).
+Pages-Test 163614217133 zeigte einen Startfehler bei schnellem REC/Play.
+Ein gemeinsames Initialisierungs-Promise schützt parallele Worklet-Aufrufe.
+Lokaler Regressionstest mit beiden Aufrufen im selben Ereignis bestanden.
