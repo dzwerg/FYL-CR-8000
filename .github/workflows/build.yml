@@ -27,16 +27,32 @@ jobs:
             notices
             README.md
             LICENSES.md
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: web
-  publish:
+  publish-web:
     if: github.ref == 'refs/heads/main'
-    needs: verify
     runs-on: ubuntu-latest
-    environment: github-pages
+    concurrency:
+      group: fyl-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     permissions:
+      contents: read
       pages: write
       id-token: write
     steps:
-      - uses: actions/deploy-pages@v4
+      - uses: actions/checkout@v4
+      - run: |
+          pip install ziglang==0.13.0
+          export PATH="$(python -c 'import ziglang,os;print(os.path.dirname(ziglang.__file__))'):$PATH"
+          sh build.sh
+          for file in index.html core.wasm app.mjs config.mjs midi.mjs worklet.mjs style.css wav.mjs archive.mjs sw.js; do
+            test -s "web/$file"
+          done
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+      - name: Deploy Web instrument
+        id: deployment
+        uses: actions/deploy-pages@v4
