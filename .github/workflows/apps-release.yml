@@ -1,0 +1,37 @@
+name: Attach validated standalone previews
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Successful standalone checks run on main
+        required: true
+permissions:
+  actions: read
+  contents: write
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          ID: ${{ inputs.run_id }}
+        run: |
+          set -eu
+          [[ "$ID" =~ ^[0-9]+$ ]]
+          test "$GITHUB_REF" = refs/heads/main
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$ID" > /tmp/run.json
+          jq -e --arg repo "$GITHUB_REPOSITORY" '
+            .path==".github/workflows/standalone.yml" and .head_branch=="main" and
+            .head_repository.full_name==$repo and .conclusion=="success"' /tmp/run.json
+          sha=$(jq -r .head_sha /tmp/run.json)
+          git fetch origin "$sha" refs/tags/v0.3.0-alpha.1:refs/tags/v0.3.0-alpha.1
+          git diff --exit-code v0.3.0-alpha.1 "$sha" -- native web '*.hpp'
+          gh run download "$ID" -n mac-app -D apps
+          gh run download "$ID" -n windows-app -D apps
+          cd apps
+          unzip -tq FYL-mac-app.zip
+          unzip -tq FYL-windows-app.zip
+          sha256sum FYL-mac-app.zip FYL-windows-app.zip > APPS-SHA256SUMS
+          printf '%s\n' 'Windows/macOS Standalone · DPF selftest (GUI initialisation and empty block). No physical device or audio output tests. Keep the application and its resources together. Mac ad hoc signature, no notarisation.' > APPS-TEST.txt
+          gh release upload v0.3.0-alpha.1 --repo "$GITHUB_REPOSITORY" FYL-mac-app.zip FYL-windows-app.zip APPS-SHA256SUMS APPS-TEST.txt
