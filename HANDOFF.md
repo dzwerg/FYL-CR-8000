@@ -93,6 +93,14 @@ geprüft. Keine Notarisierung, keine physische Audiolatenz gemessen.
 Move-Test erweitert auf 14 Stimmen, Clap-Sperre und 16 parallele Slots.
 Erfolgreich auf Linux x86_64. Echte Move- und MPC-Tests ausstehend.
 
-Weiterarbeit: native Arrangement-Wiedergabe auch bei geschlossenem Editor,
-DAW-Transport, fehlende Datei-/MIDI-Funktionen. Hardware erst nach realer
+Weiterarbeit: DAW-Transport, fehlende Datei-/MIDI-Funktionen. Hardware erst nach realer
 Prüfung als Geräte-Release kennzeichnen. iOS und OP-1 bleiben ausgenommen.
+
+Desktop-Arrangement nach 0.3.0-alpha.1. Parameter 0–225 bleiben stabil.
+226 Song, 227 Länge, 228–259 Reihenfolge, 260 laufende Bank (Ausgang).
+Linux-CLAP mit und ohne WebView-Bundle ohne UI instanziiert. Bei 48 kHz,
+240 BPM und 25 % Swing bleiben genau 750 Blöcke à 128 Frames stumm,
+danach erklingt Bank 2. Schleife, wiederholte Automation, MIDI 24/25 und
+Rücksprung geprüft. Chromium prüft den Editor mit nachgebildeter DPF-Brücke.
+Echte DAW-Projektrestauration und gleichzeitiger Start per Intro im Host
+noch prüfen. Keine neue Veröffentlichung.

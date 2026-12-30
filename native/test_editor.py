@@ -26,6 +26,14 @@ with sync_playwright() as pw:
     assert p.evaluate('values[59]===undefined')
     p.click('#song')
     p.evaluate('parameterChanged(225,32);parameterChanged(225,1);parameterChanged(225,32)')
-    assert p.evaluate('values[58]')==2
+    assert p.evaluate('values[226]===1 && values[58]===undefined')
+    p.fill('#order','3 5')
+    p.click('#fill')
+    assert p.evaluate('values[227]===2 && values[228]===3 && values[229]===5 && notes.at(-2)[0]===25')
+    p.evaluate('parameterChanged(228,4);parameterChanged(260,5)')
+    assert p.input_value('#order')=='4 5'
+    p.click('#play')
+    p.click('#intro')
+    assert p.evaluate('values[57]===1 && notes.at(-2)[0]===24 && values[228]===3')
     assert p.evaluate('document.documentElement.scrollHeight<=680')
     print("Editor bridge OK")

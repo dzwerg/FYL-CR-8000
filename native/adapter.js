@@ -4,6 +4,10 @@ function snapshot() {
   const values = [...s.channels.flat(), +s.modern, +running, s.bank + 1, ...s.global];
   for (const bank of s.banks)
     for (const row of bank) values.push(row & 65535, row >>> 16);
+  const sequence=list().slice(0,32);
+  values.length=226; // skip read-only Step
+  values.push(+song,sequence.length);
+  for(let i=0;i<32;i++)values.push((sequence[i]??0)+1);
   return values;
 }
 let last = snapshot();
@@ -33,15 +37,17 @@ let pendingDraw=false;
 window.parameterChanged = (i,value) => {
   if (i===225) {
     steps.forEach((b,j)=>b.classList.toggle("now",j===value-1));
-    if (value===32 && running) {
-      if(back!==null){s.bank=back;back=null;draw()}
-      else if(song){s.bank=list()[++bar%list().length];draw()}
-    }
     return;
   }
-  if(i<0||i>=225||Math.abs(last[i]-value)<.000001)return;
+  if(i===260){
+    $("msg").textContent="Pattern "+Math.round(value);
+    return;
+  }
+  if(i<0||i>=260||Math.abs(last[i]-value)<.000001)return;
   last[i]=value;
-  if(i<56)s.channels[i>>2][i%4]=value;
+  if(i===226)song=value>=.5;
+  else if(i>=227)$("order").value=last.slice(228,228+last[227]).join(" ");
+  else if(i<56)s.channels[i>>2][i%4]=value;
   else if(i===56)s.modern=value>=.5;
   else if(i===57)running=value>=.5;
   else if(i===58)s.bank=Math.round(value)-1;
@@ -56,6 +62,7 @@ window.parameterChanged = (i,value) => {
       applying=true;
       try {
         draw();
+        $("song").classList.toggle("on",song);
         $("play").textContent=running?"■ Stop":"▶ Start";
         $("play").classList.toggle("on",running);
       } finally {applying=false;pendingDraw=false}

@@ -14,6 +14,25 @@ js+=app[app.index('const { factory }'):app.index('const post =')]
 js+=Path('native/adapter.js').read_text(encoding="utf-8")
 js+=app[app.index('function list()'):app.index('async function connect()')]
 js+=app[app.index('function bounce('):app.index('if ("serviceWorker"')]
+js=js[:js.index('  if (on && song')] + js[js.index('  draw();',js.index('  if (on && song')):]
+js+= """
+$("song").onclick=()=>{
+  $("song").classList.toggle("on",song=!song);
+  flush();
+};
+$("order").onchange=()=>{
+  const seq=list();
+  $("order").value=seq.slice(0,32).map(n=>n+1).join(" ");
+  if(seq.length>32)$("msg").textContent="Max. 32 Patterns";
+  flush();
+};
+for(const [id,n] of [["intro",24],["fill",25]])
+  $(id).onclick=async()=>{
+    if(!running)await start(true);
+    window.sendNote(0,n,127);
+    window.sendNote(0,n,0);
+  };
+"""
 html=html.replace('<script type="module" src="app.mjs"></script>','<script>(()=>{\n'+js+'\n})();</script>')
 for bundle in ['FYL-CR-8000.vst3/Contents/Resources','FYL-CR-8000.clap/resources','FYL-CR-8000.component/Contents/Resources','FYL-CR-8000.app/Contents/Resources','resources']:
     path=Path('bin/editor')/bundle

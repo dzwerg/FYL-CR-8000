@@ -25,8 +25,12 @@ Beim Wechsel läuft die Schrittposition weiter. Aus- und Einschalten startet bei
 Die ersten 57 Parameter sind unverändert. Beim Öffnen einer neuen Instanz
 ist der Sequencer ausgeschaltet. MIDI-Noten bleiben im laufenden Betrieb spielbar.
 Der zusätzliche WebView-Editor verwendet HTML und CSS der Webversion.
-Die fünf Pattern werden als 160 weitere Parameter gesichert. Song und
-Fill-Rücksprung benötigen das geöffnete Editorfenster. Aufnahme, MIDI Learn,
+Die fünf Pattern werden als 160 weitere Parameter gesichert. Seit dem Entwicklungsstand nach 0.3.0-alpha.1 läuft der Song im Audioprozessor.
+Bis zu 32 Pattern-Nummern (1–5) werden zyklisch gespielt. Die Bankauswahl
+bestimmt weiter, welches Pattern bearbeitet wird. Bei laufendem Sequencer
+starten MIDI-Noten 24 und 25 Intro und Fill sofort für jeweils 32 Schritte.
+Anschließend beginnt das unterbrochene Pattern von vorn. In 0.3.0-alpha.1
+muss der Editor für Song und Rücksprung offen bleiben. Aufnahme, MIDI Learn,
 externe Clock und DAW-Sync fehlen im Editor, Dateidialoge sind hostabhängig.
 Der Linux-Editor benötigt eine verfügbare WebKitGTK- oder Qt-WebEngine-Laufzeit.
 Für die einfache Version ohne WebView bleibt der Host-Editor verfügbar.
