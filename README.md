@@ -1,2 +1,40 @@
-# FYL-CR-8000
-FYL CR-8000 — independent circuit-inspired CR-5000/CR-8000 rhythm instrument. Free Web, VST3, AU and standalone. DATENZWERGS EDELSCHROTT.
+# FYL CR-8000 · DATENZWERGS EDELSCHROTT
+Kostenlose, unabhängige Interpretation zweier Rhythmusmaschinen von 1981.
+Entwicklungsstand 0.1. Keine Samples, ROMs oder Online-Dienste im Instrument.
+
+## Web spielen
+Im Projektordner `python3 -m http.server 8021 --directory web` starten und
+http://localhost:8021/ aufrufen. Nach dem ersten vollständigen Laden offline nutzbar.
+Start spielt das ausgewählte Pattern. Pads spielen und wählen die Stimme,
+die beiden unteren Tastenreihen ändern die 32 Sechzehntel.
+Accent und Flam wirken je Schritt. Song liest die Banknummern im Textfeld zyklisch.
+Intro und Fill starten sofort und kehren nach 32 Schritten zurück.
+Für MIDI eine Stimme wählen, MIDI Learn drücken und eine Note senden.
+Clock wechselt zwischen aus, Eingang und Ausgang für alle verbundenen Ports.
+REC erneut drücken, um die Aufnahme zu speichern. Presets sichern alle fünf Bänke.
+MIDI-Import übernimmt die ersten 32 Schritte (SMF 0/1 mit PPQ, quantisiert).
+WAV-Loop und Stems umfassen das aktuelle Pattern, Kit enthält Einzelschläge.
+
+## Native Vorschau
+Linux x86_64, Host-Editor mit 57 Parametern, Stereo, MIDI Note On.
+Die native Version benötigt externe MIDI-Noten. Der Web-Sequencer, Dateioperationen
+und die eigene Oberfläche sind hier noch nicht eingebunden.
+Stimmen in Parameterreihenfolge und MIDI-Noten:
+
+    BD SD LT HT LC MC HC CB C  RS CY HH OH HCp
+    36 38 45 50 64 63 62 56 75 37 49 42 46 39
+
+## Bauen und prüfen
+Zig 0.13.0 für WASM und ARM-Objekte, GNU C++ und Make für Linux.
+
+    sh build.sh
+    sh arm.sh
+    git clone https://github.com/DISTRHO/DPF DPF
+    git -C DPF checkout b2db699be0a10fb06690313ac5e097bfb4fe5d66
+    make -C native -j4 all
+    g++ -O3 test.cpp -o /tmp/fyl-test && /tmp/fyl-test
+    sh package.sh
+
+Paketbau benötigt clap-validator und pluginval im PATH. Für browser_test.py
+den Webserver wie oben starten und Python Playwright mit Chromium bereitstellen.
+Siehe HANDOFF.md für Prüfgrenzen, LICENSES.md für Herkunft und DSP-RESEARCH.md für Messwerte.

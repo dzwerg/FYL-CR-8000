@@ -54,6 +54,10 @@ struct Engine {
     }
   }
   void sample(float &l, float &r) {
+    if (!(sr >= 8000 && sr <= 768000)) {
+      l = r = 0;
+      return;
+    }
     constexpr float freq[] = {57, 227, 106, 152, 200, 294, 690, 555, 2330};
     constexpr float decay[] = {96, 72, 200, 150, 170, 100, 15,
                                36, 14, 30,  380, 74,  300, 90};
@@ -103,7 +107,8 @@ struct Engine {
           c.env = c.velocity;
         x = noise - noiseLow;
       } else {
-        c.filter += 9000 * c.tune / sr * (bank - c.filter);
+        c.filter +=
+            (9000 * c.tune < sr ? 9000 * c.tune / sr : 1.f) * (bank - c.filter);
         x = bank - c.filter + .26f * noise;
       }
       float ms = decay[i] * c.length * (1 + .25f * wear);
