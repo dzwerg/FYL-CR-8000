@@ -1,4 +1,5 @@
 #include "DPF/distrho/src/clap/entry.h"
+#include "DPF/distrho/src/clap/ext/params.h"
 #include "DPF/distrho/src/clap/plugin-factory.h"
 #include <cassert>
 #include <cmath>
@@ -60,6 +61,55 @@ int main() {
     for (int j = 0; j < 500; j++)
       p->process(p, &q);
     in.size = [](const clap_input_events_t *) { return 1u; };
+  }
+  // Exercise real CLAP parameter IDs, independent of plugin enumeration order.
+  auto params = static_cast<const clap_plugin_params_t *>(
+      p->get_extension(p, CLAP_EXT_PARAMS));
+  assert(params && params->count(p) == 65);
+  auto set = [&](unsigned index, double value) {
+    clap_param_info_t info{};
+    assert(params->get_info(p, index, &info));
+    clap_event_param_value_t change{};
+    change.header = {sizeof(change), 0, CLAP_CORE_EVENT_SPACE_ID,
+                     CLAP_EVENT_PARAM_VALUE, 0};
+    change.param_id = info.id;
+    change.cookie = info.cookie;
+    change.note_id = change.port_index = change.channel = change.key = -1;
+    change.value = value;
+    in.ctx = &change;
+    params->flush(p, &in, &events);
+    double actual = 0;
+    assert(params->get_value(p, info.id, &actual) &&
+           fabs(actual - value) < 1e-4);
+  };
+  auto render = [&](int blocks) {
+    in.size = [](const clap_input_events_t *) { return 0u; };
+    double energy = 0;
+    for (int j = 0; j < blocks; j++) {
+      assert(p->process(p, &q) != CLAP_PROCESS_ERROR);
+      for (float x : a) {
+        assert(std::isfinite(x));
+        energy += x * x;
+      }
+    }
+    in.size = [](const clap_input_events_t *) { return 1u; };
+    return energy;
+  };
+  assert(render(2) == 0);
+  set(59, 240);
+  set(60, .25);
+  set(61, .15);
+  set(62, .1);
+  set(63, 0);
+  set(64, .3);
+  for (int bank = 1; bank <= 5; bank++) {
+    set(58, bank);
+    set(57, 1);
+    assert(render(1) > 0);
+    assert(render(750) > 1);
+    set(57, 0);
+    render(500);
+    assert(render(2) == 0);
   }
   p->stop_processing(p);
   p->deactivate(p);

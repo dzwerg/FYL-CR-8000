@@ -1,6 +1,6 @@
 # FYL CR-8000 · DATENZWERGS EDELSCHROTT
 Kostenlose, unabhängige Interpretation zweier Rhythmusmaschinen von 1981.
-Entwicklungsstand 0.1. Keine Samples, ROMs oder Online-Dienste im Instrument.
+Entwicklungsstand 0.2. Keine Samples, ROMs oder Online-Dienste im Instrument.
 
 ## Web spielen
 Im Projektordner `python3 -m http.server 8021 --directory web` starten und
@@ -16,9 +16,17 @@ MIDI-Import übernimmt die ersten 32 Schritte (SMF 0/1 mit PPQ, quantisiert).
 WAV-Loop und Stems umfassen das aktuelle Pattern, Kit enthält Einzelschläge.
 
 ## Native Vorschau
-Linux x86_64, Host-Editor mit 57 Parametern, Stereo, MIDI Note On.
-Die native Version benötigt externe MIDI-Noten. Der Web-Sequencer, Dateioperationen
-und die eigene Oberfläche sind hier noch nicht eingebunden.
+Linux x86_64, Host-Editor mit 65 Parametern, Stereo, MIDI Note On.
+Im Host **Sequencer** einschalten, um ohne MIDI-Noten zu spielen.
+Pattern 1 bis 5 wählt Kupfer, Nachtbus, Kieswerk, Intro oder Fill-in.
+Alle fünf laufen als 32-Step-Schleifen mit eigener Uhr (33–375 BPM).
+Tempo und Swing steuern das Timing, Tolerance, Age, Hum und Supply die Schaltung.
+Beim Wechsel läuft die Schrittposition weiter. Aus- und Einschalten startet bei Schritt 1.
+Die ersten 57 Parameter sind unverändert. Beim Öffnen einer neuen Instanz
+ist der Sequencer ausgeschaltet. MIDI-Noten bleiben im laufenden Betrieb spielbar.
+Schritteditor, Song, automatischer Fill-Rücksprung und Dateioperationen gibt es bisher
+nur im Web. Eine Synchronisierung zum DAW-Transport fehlt noch.
+
 Stimmen in Parameterreihenfolge und MIDI-Noten:
 
     BD SD LT HT LC MC HC CB C  RS CY HH OH HCp

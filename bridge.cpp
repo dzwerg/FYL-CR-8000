@@ -1,7 +1,9 @@
 #include "engine.hpp"
+#include "patterns.hpp"
 static Engine e;
 static float data[8192];
 extern "C" {
+unsigned factory(unsigned bank, unsigned row) { return factoryRow(bank, row); }
 void setup(float rate, int modern, float bpm, float swing, float tol,
            float wear, float hum, float sag) {
   e.sr = rate;

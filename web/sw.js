@@ -1,4 +1,4 @@
-const key = "fyl-cr-v2";
+const key = "fyl-cr-v3";
 self.oninstall = (e) =>
   e.waitUntil(
     caches

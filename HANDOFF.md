@@ -25,3 +25,12 @@ WP4 Update zu df5401d. Pages ist auf Workflow umgestellt, öffentliche URL
 beim Abruf HTTP 404. verify und publish-web standen in der Warteschlange.
 Der Pages-Job prüft nun sein eigenes Webverzeichnis vor dem Upload mit
 Playwright. Lokaler Neubau und python browser_test.py erfolgreich.
+
+WP5 Teilstand 0.2. Gemeinsame Werksrhythmen in patterns.hpp, Abruf in Web
+über WASM und in DPF direkt. Hostparameter 57–64 ergänzen Sequencer,
+Patternwahl, BPM, Swing und Schaltung. Linux CLAP-Hosttest schaltet alle
+fünf Patterns per Parameter, prüft Ton und Stille nach Stop. CLAP 33/0/10
+(bestanden/Fehler/übersprungen), Warnung für zufällige Zustandsbytes.
+VST3 pluginval 5 SUCCESS mit bestehenden DPF-Freigabewarnungen.
+Chromium lokal inklusive Offline-Neustart erfolgreich. Native Schrittbearbeitung,
+Host-Sync und Song bleiben offen. JACK nicht im Host geprüft.

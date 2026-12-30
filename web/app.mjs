@@ -4,6 +4,7 @@ import { wav } from "./wav.mjs";
 import { zip } from "./archive.mjs";
 const $ = (id) => document.getElementById(id);
 const module = await WebAssembly.compileStreaming(fetch("core.wasm"));
+const { factory } = new WebAssembly.Instance(module).exports;
 const titles = ["Kupfer", "Nachtbus", "Kieswerk", "Intro", "Fill-in"];
 let s = {
   modern: true,
@@ -11,24 +12,10 @@ let s = {
   channels: Array.from({ length: 14 }, () => [0.72, 0, 1, 1]),
   notes: [36, 38, 45, 50, 64, 63, 62, 56, 75, 37, 49, 42, 46, 39],
   bank: 0,
-  banks: titles.map(() => Array(16).fill(0)),
+  banks: titles.map((_, bank) =>
+    Array.from({ length: 16 }, (_, row) => factory(bank, row) >>> 0),
+  ),
 };
-[
-  [0x1141, 0x1010, 0x5555],
-  [0x4109, 0x1090, 0x2222],
-  [0x8421, 0x2040, 0xaaaa],
-  [0x1001, 0x5500, 0x1111],
-  [0x1101, 0xf510, 0x5555],
-].forEach(([b, d, h], i) => {
-  let p = s.banks[i];
-  p[0] = b * 65537;
-  p[1] = d * 65537;
-  p[11] = h * 65537;
-  p[14] = 0x11111111;
-  p[12] = 0x80008000;
-  p[7] = i == 1 ? 0x24822482 : 0;
-  p[3] = i >= 3 ? 0x4a000000 : 0;
-});
 let ctx,
   node,
   running = false,
