@@ -4,7 +4,7 @@ from pathlib import Path
 w=Path('web')
 html=(w/'index.html').read_text(encoding="utf-8")
 css=(w/'style.css').read_text(encoding="utf-8")
-html=html.replace('<link rel="stylesheet" href="style.css" />','<style>'+css+'#sync,#rec,#learn{display:none}</style>')
+html=html.replace('<link rel="stylesheet" href="style.css" />','<style>'+css+'#rec,#learn{display:none}</style>')
 wasm=base64.b64encode((w/'core.wasm').read_bytes()).decode()
 js='\n'.join((w/(name+'.mjs')).read_text(encoding="utf-8").replace('export ','') for name in ['config','midi','archive','wav'])
 app=(w/'app.mjs').read_text(encoding="utf-8")

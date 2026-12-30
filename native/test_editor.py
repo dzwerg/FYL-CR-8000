@@ -36,4 +36,8 @@ with sync_playwright() as pw:
     p.click('#intro')
     assert p.evaluate('values[57]===1 && notes.at(-2)[0]===24 && values[228]===3')
     assert p.evaluate('document.documentElement.scrollHeight<=680')
+    p.click('#sync')
+    assert p.evaluate('values[261]===1')
+    p.evaluate('parameterChanged(261,0)')
+    assert p.inner_text('#sync')=='DAW off'
     print("Editor bridge OK")

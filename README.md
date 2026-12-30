@@ -31,7 +31,14 @@ bestimmt weiter, welches Pattern bearbeitet wird. Bei laufendem Sequencer
 starten MIDI-Noten 24 und 25 Intro und Fill sofort für jeweils 32 Schritte.
 Anschließend beginnt das unterbrochene Pattern von vorn. In 0.3.0-alpha.1
 muss der Editor für Song und Rücksprung offen bleiben. Aufnahme, MIDI Learn,
-externe Clock und DAW-Sync fehlen im Editor, Dateidialoge sind hostabhängig.
+externe MIDI-Clock und DAW-Sync fehlen in diesem Release. Dateidialoge sind hostabhängig.
+
+Im Entwicklungsstand im Plugin „DAW on“ wählen und den Sequencer mit Start
+scharfschalten. Der Host steuert Start, Stopp und Tempo. Die Tempoanzeige
+behält den manuellen Wert für „DAW off“. Bei gültiger x/4-Zeitachse folgt
+der Song auch Positionssprüngen ab Projektanfang. Ohne diese Angaben beginnt
+er beim Start der Wiedergabe mit dem ersten Schritt. In Standalone ohne
+Hosttransport „DAW off“ verwenden.
 Der Linux-Editor benötigt eine verfügbare WebKitGTK- oder Qt-WebEngine-Laufzeit.
 Für die einfache Version ohne WebView bleibt der Host-Editor verfügbar.
 

@@ -1,5 +1,15 @@
 // DPF owns audio. WASM is used only for offline export and the factory table.
-let applying = false;
+let applying = false, hostSync=false;
+function displaySync(){
+  $("sync").textContent=hostSync?"DAW on":"DAW off";
+  $("sync").classList.toggle("on",hostSync);
+}
+displaySync();
+$("sync").onclick=()=>{
+  hostSync=!hostSync;
+  displaySync();
+  flush();
+};
 function snapshot() {
   const values = [...s.channels.flat(), +s.modern, +running, s.bank + 1, ...s.global];
   for (const bank of s.banks)
@@ -8,6 +18,7 @@ function snapshot() {
   values.length=226; // skip read-only Step
   values.push(+song,sequence.length);
   for(let i=0;i<32;i++)values.push((sequence[i]??0)+1);
+  values[261]=+hostSync;
   return values;
 }
 let last = snapshot();
@@ -37,6 +48,12 @@ let pendingDraw=false;
 window.parameterChanged = (i,value) => {
   if (i===225) {
     steps.forEach((b,j)=>b.classList.toggle("now",j===value-1));
+    return;
+  }
+  if(i===261){
+    last[i]=value;
+    hostSync=value>=.5;
+    displaySync();
     return;
   }
   if(i===260){

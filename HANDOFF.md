@@ -104,3 +104,11 @@ danach erklingt Bank 2. Schleife, wiederholte Automation, MIDI 24/25 und
 Rücksprung geprüft. Chromium prüft den Editor mit nachgebildeter DPF-Brücke.
 Echte DAW-Projektrestauration und gleichzeitiger Start per Intro im Host
 noch prüfen. Keine neue Veröffentlichung.
+
+HostSync (Parameter 261, standardmäßig aus). DPF-Zeitposition je Audioblock,
+Start/Stopp und Tempo, Sprünge bei gültiger x/4-Position mit Swing.
+Linux-CLAP in beiden Builds mit Testhost geprüft (120 statt manuell 240 BPM,
+Stopp, Neustart, Position 16 und 8 Viertel). WebView-Brücke in Chromium,
+VST3 pluginval Stufe 5 erfolgreich, CLAP 33 bestanden, 1 Warnung, 10 übersprungen.
+Offen sind reale DAW-Projekte, andere Taktarten, Vorlauf und Tempo-Rampen
+innerhalb eines Blocks. Nächste Schritte MIDI Learn und externe MIDI-Clock.
