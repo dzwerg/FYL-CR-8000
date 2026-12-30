@@ -1,0 +1,42 @@
+name: FYL builds
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install ziglang==0.13.0
+          export PATH="$(python -c 'import ziglang,os;print(os.path.dirname(ziglang.__file__))'):$PATH"
+          sh build.sh
+          sh arm.sh
+          g++ -O3 test.cpp -o build/check
+          build/check
+          git clone https://github.com/DISTRHO/DPF DPF
+          git -C DPF checkout b2db699be0a10fb06690313ac5e097bfb4fe5d66
+          make -C native -j4 all
+          g++ clap_test.cpp -ldl -o build/cltest
+          build/cltest
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-development
+          path: |
+            bin
+            notices
+            README.md
+            LICENSES.md
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+  publish:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: github-pages
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/deploy-pages@v4
