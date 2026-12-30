@@ -1,0 +1,59 @@
+name: Standalone checks
+on: [workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: DISTRHO/DPF
+          ref: b2db699be0a10fb06690313ac5e097bfb4fe5d66
+          path: DPF
+          submodules: recursive
+      - run: |
+          make -C native EDITOR_WEB=1 DPF_RUNTIME_TESTING=true -j3 jack CLANG=true MACOS=true CXX="clang++ -arch x86_64 -arch arm64" CC="clang -arch x86_64 -arch arm64"
+          python3 native/editor.py
+          cd bin/editor
+          test -s FYL-CR-8000.app/Contents/Resources/index.html
+          app=FYL-CR-8000.app/Contents/MacOS/FYL-CR-8000
+          lipo "$app" -verify_arch x86_64 arm64
+          codesign --force --sign - FYL-CR-8000.app
+          codesign --verify FYL-CR-8000.app
+          "$app" selftest
+          cp -R ../../notices ../../README.md ../../LICENSES.md .
+          zip -qr ../../FYL-mac-app.zip FYL-CR-8000.app notices *.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-app
+          path: FYL-mac-app.zip
+  win:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: DISTRHO/DPF
+          ref: b2db699be0a10fb06690313ac5e097bfb4fe5d66
+          path: DPF
+          submodules: recursive
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          install: make mingw-w64-x86_64-gcc mingw-w64-x86_64-pkgconf
+      - shell: msys2 {0}
+        run: make -C native EDITOR_WEB=1 DPF_RUNTIME_TESTING=true -j3 jack
+      - run: |
+          python native/editor.py
+          $exe="bin/editor/FYL-CR-8000.exe"
+          if (!(Test-Path bin/editor/resources/index.html)) {throw "Missing WebView"}
+          $proc=Start-Process $exe -ArgumentList selftest -PassThru
+          if (!$proc.WaitForExit(60000)) {throw "Selftest timeout"}
+          if ($proc.ExitCode -ne 0) {throw "Selftest failed $($proc.ExitCode)"}
+          Compress-Archive -Path $exe,bin/editor/resources,notices,README.md,LICENSES.md -DestinationPath FYL-windows-app.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-app
+          path: FYL-windows-app.zip

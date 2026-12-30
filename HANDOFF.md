@@ -77,3 +77,11 @@ und Prüfung der Transportfarbe erfolgreich (163614216471).
 Pages-Test 163614217133 zeigte einen Startfehler bei schnellem REC/Play.
 Ein gemeinsames Initialisierungs-Promise schützt parallele Worklet-Aufrufe.
 Lokaler Regressionstest mit beiden Aufrufen im selben Ereignis bestanden.
+
+Release v0.3.0-alpha.1 veröffentlicht (52853272104), alle vier Archive
+erneut geladen und SHA-256 geprüft. 52853036067 besteht Windows VST3,
+macOS VST3 und AUv2. Mac Universal ad hoc signiert, nicht notarisiert.
+52853035959 besteht Linux und Pages. Standalone-Kandidaten für macOS und
+Windows separat über workflow_dispatch prüfen. DPF selftest erstellt
+eine Instanz und öffnet die GUI, wechselt die Samplerate und rendert
+einen leeren Block. Er testet weder Audiohardware noch hörbare Ausgabe.
