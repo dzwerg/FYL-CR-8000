@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+  <link rel="icon" href="data:," />
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>FYL CR-8000 · DATENZWERGS EDELSCHROTT</title>
+  <link rel="stylesheet" href="style.css" />
+  <main>
+    <header>
+      <div>
+        DATENZWERGS EDELSCHROTT
+        <h1>FYL <em>CR-8000</em></h1>
+      </div>
+      <select id="model">
+        <option>CR-8000</option>
+        <option>CR-5000</option>
+      </select>
+      <label>BPM <input type="number" id="tempo" min="33" max="375" /></label>
+      <button id="play">▶ Start</button><button id="rec">● REC</button>
+    </header>
+    <section id="global"></section>
+    <nav>
+      <select id="bank"></select
+      ><button id="intro">Intro</button><button id="fill">Fill-in</button
+      ><button id="song">Song</button
+      ><input
+        id="order"
+        aria-label="Song Reihenfolge"
+        value="1 1 2 3"
+        size="8"
+      /><button id="dice">⚄ Pattern</button><button id="sound">⚄ Sound</button
+      ><button id="undo">↶ Undo</button>
+    </nav>
+    <div id="pads"></div>
+    <section id="voice"></section>
+    <div id="steps"></div>
+    <footer>
+      <button id="save">Preset ↓</button
+      ><label class="file"
+        >Import .json / .mid<input hidden type="file" id="load" /></label
+      ><button id="mid">MIDI ↓</button><button id="learn">MIDI Learn</button
+      ><button id="sync">Clock off</button><button id="loop">WAV Loop</button
+      ><button id="kit">Kit ZIP</button><button id="stems">Stems ZIP</button>
+    </footer>
+    <output id="msg">Bereit</output>
+  </main>
+  <script type="module" src="app.mjs"></script>
+</html>
