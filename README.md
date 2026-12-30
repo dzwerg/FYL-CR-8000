@@ -84,3 +84,21 @@ die Seite der Stimme mit vier Reglern. Die Schrittfolgen sind fest.
 
 Beide Kandidaten sind ohne Gerätetest. Datei- und Songfunktionen der Webversion
 sind auf diesen Geräten noch offen. iOS und OP-1 sind zurückgestellt.
+
+## [Downloads 0.3.0 Alpha 1](https://github.com/dzwerg/FYL-CR-8000/releases/tag/v0.3.0-alpha.1)
+| Paket | Inhalt | Nachweis |
+|---|---|---|
+| FYL-windows-x64.zip | VST3 | pluginval Stufe 5 |
+| FYL-mac-universal.zip | VST3 und AUv2, Intel und Apple Silicon | lipo, pluginval Stufe 5 und auval auf Apple Silicon |
+| FYL-linux-x64.tar.gz | VST3, CLAP und Standalone | pluginval, clap-validator, CLAP-Testhost und Xvfb mit virtuellem Audiogerät |
+| FYL-windows-app.zip | Standalone x64 | DPF-Selbsttest |
+| FYL-mac-app.zip | Standalone Universal | lipo und DPF-Selbsttest |
+| FYL-web.zip | Web inklusive WASM | Chromium mit Offline-Neustart |
+
+Die Mac-Bundles tragen lokale Ad-hoc-Signaturen und sind nicht notarisiert.
+Die Standalone-Selbsttests prüfen Initialisierung und einen leeren Audioblock.
+Beim Entpacken den resources-Ordner neben der Anwendung belassen.
+Für die beiden App-ZIPs gilt APPS-SHA256SUMS, für die übrigen Archive SHA256SUMS.
+
+### MPC-Vorschau aus dem SDK
+[Groove und Pads](docs/MPC-Groove.png) · [32-Step-Editor](docs/MPC-Steps.png)

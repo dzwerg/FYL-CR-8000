@@ -85,3 +85,14 @@ macOS VST3 und AUv2. Mac Universal ad hoc signiert, nicht notarisiert.
 Windows separat über workflow_dispatch prüfen. DPF selftest erstellt
 eine Instanz und öffnet die GUI, wechselt die Samplerate und rendert
 einen leeren Block. Er testet weder Audiohardware noch hörbare Ausgabe.
+
+Windows und macOS Standalone 52853572856 (DPF selftest) erfolgreich,
+beide ZIPs per 52853794846 dem Release hinzugefügt. Nach Download
+APPS-SHA256SUMS, Programm und resources/index.html bzw. Contents/Resources
+geprüft. Keine Notarisierung, keine physische Audiolatenz gemessen.
+Move-Test erweitert auf 14 Stimmen, Clap-Sperre und 16 parallele Slots.
+Erfolgreich auf Linux x86_64. Echte Move- und MPC-Tests ausstehend.
+
+Weiterarbeit: native Arrangement-Wiedergabe auch bei geschlossenem Editor,
+DAW-Transport, fehlende Datei-/MIDI-Funktionen. Hardware erst nach realer
+Prüfung als Geräte-Release kennzeichnen. iOS und OP-1 bleiben ausgenommen.

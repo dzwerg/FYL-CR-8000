@@ -28,8 +28,10 @@ int main() {
   assert(sound(p) && !sound(q));
   char b[1024];
   char layout[16384];
-  assert(a->get_param(p,"ui_hierarchy",layout,sizeof layout)>0 && strstr(layout,"drum13"));
-  assert(a->get_param(p,"chain_params",layout,sizeof layout)>0 && strstr(layout,"v13_decay"));
+  assert(a->get_param(p, "ui_hierarchy", layout, sizeof layout) > 0 &&
+         strstr(layout, "drum13"));
+  assert(a->get_param(p, "chain_params", layout, sizeof layout) > 0 &&
+         strstr(layout, "v13_decay"));
   assert(a->get_param(p, "cur_voice", b, sizeof b) > 0 &&
          !strcmp(b, "1:drum0"));
   a->set_param(p, "v0_pan", "-0.7");
@@ -43,6 +45,30 @@ int main() {
   assert(a->get_param(q, "v0_pan", b, sizeof b) > 0 && !strcmp(b, "-0.700"));
   a->destroy_instance(p);
   a->destroy_instance(q);
-  assert(!sound(a->create_instance("", nullptr)));
+  // Verify every drum note in a clean slot, including clap suppression.
+  constexpr uint8_t notes[] = {36, 38, 45, 50, 64, 63, 62,
+                               56, 75, 37, 49, 42, 46, 39};
+  for (auto n : notes) {
+    auto voice = a->create_instance("", nullptr);
+    assert(voice && !sound(voice));
+    m[1] = n;
+    if (n == 39) {
+      a->set_param(voice, "modern", "0");
+      a->on_midi(voice, m, 3, 0);
+      assert(!sound(voice));
+      a->set_param(voice, "modern", "1");
+    }
+    a->on_midi(voice, m, 3, 0);
+    assert(sound(voice));
+    a->destroy_instance(voice);
+  }
+  void *slots[16];
+  for (auto &slot : slots) {
+    slot = a->create_instance("", nullptr);
+    assert(slot);
+  }
+  assert(!a->create_instance("", nullptr));
+  for (auto slot : slots)
+    a->destroy_instance(slot);
   dlclose(lib);
 }
