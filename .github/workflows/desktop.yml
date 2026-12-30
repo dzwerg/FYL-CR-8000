@@ -1,0 +1,52 @@
+name: Desktop candidates
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: DISTRHO/DPF
+          ref: b2db699be0a10fb06690313ac5e097bfb4fe5d66
+          path: DPF
+      - run: |
+          c++ -std=c++17 -O3 test.cpp -o check
+          ./check
+          make -C native -j3 vst3 au jack CXX="clang++ -arch x86_64 -arch arm64" CC="clang -arch x86_64 -arch arm64"
+          for file in bin/*/Contents/MacOS/FYL-CR-8000; do
+            lipo -verify_arch x86_64 arm64 "$file"
+          done
+          tar czf mac-development.tar.gz bin notices README.md LICENSES.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-development
+          path: mac-development.tar.gz
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: DISTRHO/DPF
+          ref: b2db699be0a10fb06690313ac5e097bfb4fe5d66
+          path: DPF
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          install: make mingw-w64-x86_64-gcc
+      - shell: msys2 {0}
+        run: |
+          g++ -O3 test.cpp -o check.exe
+          ./check.exe
+          make -C native -j3 vst3 jack
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-development
+          path: |
+            bin
+            notices
+            README.md
+            LICENSES.md

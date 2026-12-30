@@ -9,3 +9,14 @@ VST3 pluginval Stufe 5 SUCCESS mit DPF-Lebenszykluswarnungen.
 Pedalboard 0.9.26 meldet Aktivierungsassertion, vor Freigabe prüfen.
 WP6 ARM32 hardfloat und ARM64 nur ELF-Objekte, keine Hostintegration.
 Keine Aussagen zu MPC, Move, Blackfin, Windows, macOS oder iOS auf Geräten.
+
+Alpha 1 veröffentlicht unter https://github.com/dzwerg/FYL-CR-8000/releases/tag/v0.1.0-alpha.1
+Assets-API 401, daher Downloadlinks auf Commit ecddf69. Alle drei Pakete
+erneut heruntergeladen und SHA256SUMS erfolgreich geprüft.
+Pedalboard bestand die Onset-Prüfung aller Stimmen bei 44,1 und 48 kHz mit
+DPF-Warnungen. Gesamtlauf mit 96 kHz überschritt 120 s. Hardwarelatenz unbekannt.
+Pages-Setup erfordert Pages-Schreibzugriff, Settings → Pages → GitHub Actions.
+Workflow FYL builds manuell gestartet, Status vor Veröffentlichung kontrollieren.
+Desktop candidates sind unbestätigte Builds. Keine iOS-App oder AUv3 vorhanden.
+Nächste Schritte: DPF-Lebenszyklus prüfen, native Sequencer- und UI-Anbindung,
+MIDI-Jitter an realen Ports messen, Klangvergleich an Originalhardware.
