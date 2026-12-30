@@ -21,8 +21,61 @@ class FYL : public Plugin, private Instrument {
     Length,
     Order,
     Current = Order + 32,
+    HostSync,
     Count
   };
+  bool follow = false, rolling = false;
+  double expected = -1, lastTempo = 0;
+  void syncBlock(uint32_t frames) {
+    const auto &host = getTimePosition();
+    const auto &t = host.bbt;
+    if (!host.playing) {
+      rolling = false;
+      e.playing = false;
+      return;
+    }
+    const double bpm = t.beatsPerMinute;
+    if (bpm >= 1 && bpm <= 999)
+      e.bpm = bpm;
+    if (!rolling) {
+      restart();
+      e.start();
+    } else if (lastTempo != e.bpm)
+      e.remaining *= lastTempo / e.bpm;
+    const double samples = e.sr * 60.0 / e.bpm;
+    // DPF supplies a quarter-note timeline for x/4. Without it, follow
+    // transport and tempo from the start edge only.
+    if (t.valid && t.beatType == 4 && t.ticksPerBeat > 0) {
+      const double beat =
+          (t.bar - 1.0) * t.beatsPerBar + t.beat - 1 + t.tick / t.ticksPerBeat;
+      if (beat >= 0 && beat < 1e9 &&
+          (!rolling || __builtin_fabs(beat - expected) * samples > 2)) {
+        variation = false;
+        cursor = static_cast<unsigned>(beat / 8) % length;
+        selectBank(song ? int(order[cursor]) : bank);
+        const auto pair = static_cast<unsigned>(beat * 2);
+        double offset = beat * 4 - pair * 2;
+        int next = 2 * (pair % 16);
+        double delay = 0;
+        if (offset * samples / 4 > .5) {
+          next++;
+          delay = 1 + e.swing - offset;
+          if (delay * samples / 4 < -.5) {
+            next++;
+            delay = 2 - offset;
+          }
+        }
+        e.step = next - 1;
+        e.remaining = delay * samples / 4;
+        if (e.remaining <= .5)
+          e.remaining = 0;
+      }
+      expected = beat + frames / samples;
+    } else
+      expected = -1;
+    rolling = true;
+    lastTempo = e.bpm;
+  }
   unsigned order[32]{0, 0, 1, 2};
   unsigned length = 4, cursor = 0;
   bool song = false, variation = false;
@@ -55,6 +108,13 @@ public:
   const char *getLicense() const override { return "Freeware"; }
   uint32_t getVersion() const override { return d_version(0, 3, 0); }
   void initParameter(uint32_t i, Parameter &p) override {
+    if (i == HostSync) {
+      p.name = p.symbol = "HostSync";
+      p.hints = kParameterIsBoolean | kParameterIsAutomatable;
+      p.ranges.min = p.ranges.def = 0;
+      p.ranges.max = 1;
+      return;
+    }
     if (i >= Song) {
       char key[32];
       snprintf(key, sizeof key, "order_%u", i >= Order ? i - Order + 1 : 0);
@@ -120,6 +180,8 @@ public:
   float getParameterValue(uint32_t i) const override {
     if (i >= Count)
       return 0;
+    if (i == HostSync)
+      return follow;
     if (i == Current)
       return current + 1;
     if (i >= Order)
@@ -149,6 +211,13 @@ public:
                         : c.length;
   }
   void setParameterValue(uint32_t i, float x) override {
+    if (i == HostSync) {
+      if (follow != (x >= .5f)) {
+        follow = x >= .5f;
+        rolling = false;
+      }
+      return;
+    }
     if (i == Position || i >= Current || !__builtin_isfinite(x))
       return;
     if (i >= Song) {
@@ -183,10 +252,13 @@ public:
     set(i, x);
     if (i == Pattern)
       selectBank(variation || song ? current : bank);
-    if (i == Play && playing != e.playing)
+    if (i == Play && playing != e.playing) {
+      rolling = false;
       restart();
+    }
   }
   void activate() override {
+    rolling = false;
     e.sr = getSampleRate();
     restart();
     if (e.playing)
@@ -198,6 +270,10 @@ public:
   }
   void run(const float **, float **out, uint32_t frames,
            const MidiEvent *events, uint32_t count) override {
+    const float manualTempo = e.bpm;
+    const bool armed = e.playing;
+    if (follow && armed)
+      syncBlock(frames);
     uint32_t j = 0;
     for (uint32_t f = 0; f < frames; f++) {
       while (j < count && events[j].frame <= f) {
@@ -220,6 +296,8 @@ public:
       }
       e.sample(out[0][f], out[1][f]);
     }
+    e.playing = armed;
+    e.bpm = manualTempo;
   }
 };
 Plugin *createPlugin() { return new FYL; }

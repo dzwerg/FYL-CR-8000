@@ -65,7 +65,7 @@ int main(int argc, char **argv) {
   // Exercise real CLAP parameter IDs, independent of plugin enumeration order.
   auto params = static_cast<const clap_plugin_params_t *>(
       p->get_extension(p, CLAP_EXT_PARAMS));
-  assert(params && params->count(p) == 261);
+  assert(params && params->count(p) == 262);
   auto set = [&](unsigned index, double value) {
     clap_param_info_t info{};
     assert(params->get_info(p, index, &info));
@@ -152,6 +152,32 @@ int main(int argc, char **argv) {
   set(226, 0);
   assert(current() == 5);
   set(57, 0);
+  render(500);
+  clap_event_transport_t transport{};
+  q.transport = &transport;
+  transport.flags = CLAP_TRANSPORT_HAS_TEMPO;
+  transport.tempo = 120;
+  set(261, 1);
+  set(226, 1);
+  set(57, 1);
+  assert(render(1600) == 0);
+  transport.flags |= CLAP_TRANSPORT_IS_PLAYING;
+  assert(render(1500) == 0 && current() == 1);
+  assert(render(1) > 0 && current() == 2);
+  transport.flags |=
+      CLAP_TRANSPORT_HAS_BEATS_TIMELINE | CLAP_TRANSPORT_HAS_TIME_SIGNATURE;
+  transport.tsig_num = transport.tsig_denom = 4;
+  transport.song_pos_beats = 16 * CLAP_BEATTIME_FACTOR;
+  render(1);
+  assert(current() == 1);
+  transport.song_pos_beats = 8 * CLAP_BEATTIME_FACTOR;
+  render(1);
+  assert(current() == 2);
+  transport.flags &= ~CLAP_TRANSPORT_IS_PLAYING;
+  render(600);
+  assert(render(5) == 0);
+  set(57, 0);
+  set(261, 0);
   p->stop_processing(p);
   p->deactivate(p);
   p->destroy(p);
