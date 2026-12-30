@@ -1,12 +1,21 @@
 from playwright.sync_api import sync_playwright
-import wave,sys
+import wave,sys,shutil,os
 with sync_playwright() as pw:
-    browser=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+    browser=pw.chromium.launch(executable_path=shutil.which('chromium') if not os.getenv('CI') else None,args=['--no-sandbox'])
     p=browser.new_page()
     errors=[]
     p.on('pageerror',lambda e: errors.append(str(e)))
     p.on('console',lambda m:print(m.text) if m.type=='error' else None)
-    p.goto(sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8021/')
+    if len(sys.argv)>1:
+        url=sys.argv[1]
+    else:
+        from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+        from functools import partial
+        from threading import Thread
+        server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory='web'))
+        Thread(target=server.serve_forever,daemon=True).start()
+        url=f'http://127.0.0.1:{server.server_port}/'
+    assert p.goto(url).ok
     p.set_default_timeout(5000)
     p.wait_for_selector('#steps button')
     for w,h in [(1280,800),(1024,768),(960,600),(390,844)]:

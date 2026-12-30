@@ -20,3 +20,8 @@ Workflow FYL builds manuell gestartet, Status vor Veröffentlichung kontrolliere
 Desktop candidates sind unbestätigte Builds. Keine iOS-App oder AUv3 vorhanden.
 Nächste Schritte: DPF-Lebenszyklus prüfen, native Sequencer- und UI-Anbindung,
 MIDI-Jitter an realen Ports messen, Klangvergleich an Originalhardware.
+
+WP4 Update zu df5401d. Pages ist auf Workflow umgestellt, öffentliche URL
+beim Abruf HTTP 404. verify und publish-web standen in der Warteschlange.
+Der Pages-Job prüft nun sein eigenes Webverzeichnis vor dem Upload mit
+Playwright. Lokaler Neubau und python browser_test.py erfolgreich.

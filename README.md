@@ -36,5 +36,5 @@ Zig 0.13.0 für WASM und ARM-Objekte, GNU C++ und Make für Linux.
     sh package.sh
 
 Paketbau benötigt clap-validator und pluginval im PATH. Für browser_test.py
-den Webserver wie oben starten und Python Playwright mit Chromium bereitstellen.
+Python Playwright mit Chromium bereitstellen.
 Siehe HANDOFF.md für Prüfgrenzen, LICENSES.md für Herkunft und DSP-RESEARCH.md für Messwerte.

@@ -49,6 +49,11 @@ jobs:
           for file in index.html core.wasm app.mjs config.mjs midi.mjs worklet.mjs style.css wav.mjs archive.mjs sw.js; do
             test -s "web/$file"
           done
+      - name: Test audio, file exchange and offline startup before publishing
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python browser_test.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
