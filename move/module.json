@@ -1,0 +1,977 @@
+{
+  "id": "fyl-cr-8000",
+  "name": "FYL CR-8000",
+  "version": "0.3.0",
+  "abbrev": "FYL8",
+  "author": "DATENZWERGS EDELSCHROTT",
+  "api_version": 2,
+  "component_type": "sound_generator",
+  "dsp": "dsp.so",
+  "description": "14 drum voices and five 32-step grooves",
+  "capabilities": {
+    "chainable": true,
+    "midi_in": true,
+    "audio_out": true,
+    "chain_params": [
+      {
+        "key": "v0_level",
+        "name": "Bass Level",
+        "type": "float",
+        "min": 0,
+        "max": 1,
+        "default": 0.72
+      },
+      {
+        "key": "v0_pan",
+        "name": "Bass Pan",
+        "type": "float",
+        "min": -1,
+        "max": 1,
+        "default": 0
+      },
+      {
+        "key": "v0_tone",
+        "name": "Bass Tone",
+        "type": "float",
+        "min": 0.5,
+        "max": 2,
+        "default": 1
+      },
+      {
+        "key": "v0_decay",
+        "name": "Bass Decay",
+        "type": "float",
+        "min": 0.3,
+        "max": 3,
+        "default": 1
+      },
+      {
+        "key": "v1_level",
+        "name": "Snare Level",
+        "type": "float",
+        "min": 0,
+        "max": 1,
+        "default": 0.72
+      },
+      {
+        "key": "v1_pan",
+        "name": "Snare Pan",
+        "type": "float",
+        "min": -1,
+        "max": 1,
+        "default": 0
+      },
+      {
+        "key": "v1_tone",
+        "name": "Snare Tone",
+        "type": "float",
+        "min": 0.5,
+        "max": 2,
+        "default": 1
+      },
+      {
+        "key": "v1_decay",
+        "name": "Snare Decay",
+        "type": "float",
+        "min": 0.3,
+        "max": 3,
+        "default": 1
+      },
+      {
+        "key": "v2_level",
+        "name": "Tom-L Level",
+        "type": "float",
+        "min": 0,
+        "max": 1,
+        "default": 0.72
+      },
+      {
+        "key": "v2_pan",
+        "name": "Tom-L Pan",
+        "type": "float",
+        "min": -1,
+        "max": 1,
+        "default": 0
+      },
+      {
+        "key": "v2_tone",
+        "name": "Tom-L Tone",
+        "type": "float",
+        "min": 0.5,
+        "max": 2,
+        "default": 1
+      },
+      {
+        "key": "v2_decay",
+        "name": "Tom-L Decay",
+        "type": "float",
+        "min": 0.3,
+        "max": 3,
+        "default": 1
+      },
+      {
+        "key": "v3_level",
+        "name": "Tom-H Level",
+        "type": "float",
+        "min": 0,
+        "max": 1,
+        "default": 0.72
+      },
+      {
+        "key": "v3_pan",
+        "name": "Tom-H Pan",
+        "type": "float",
+        "min": -1,
+        "max": 1,
+        "default": 0
+      },
+      {
+        "key": "v3_tone",
+        "name": "Tom-H Tone",
+        "type": "float",
+        "min": 0.5,
+        "max": 2,
+        "default": 1
+      },
+      {
+        "key": "v3_decay",
+        "name": "Tom-H Decay",
+        "type": "float",
+        "min": 0.3,
+        "max": 3,
+        "default": 1
+      },
+      {
+        "key": "v4_level",
+        "name": "CongaL Level",
+        "type": "float",
+        "min": 0,
+        "max": 1,
+        "default": 0.72
+      },
+      {
+        "key": "v4_pan",
+        "name": "CongaL Pan",
+        "type": "float",
+        "min": -1,
+        "max": 1,
+        "default": 0
+      },
+      {
+        "key": "v4_tone",
+        "name": "CongaL Tone",
+        "type": "float",
+        "min": 0.5,
+        "max": 2,
+        "default": 1
+      },
+      {
+        "key": "v4_decay",
+        "name": "CongaL Decay",
+        "type": "float",
+        "min": 0.3,
+        "max": 3,
+        "default": 1
+      },
+      {
+        "key": "v5_level",
+        "name": "CongaM Level",
+        "type": "float",
+        "min": 0,
+        "max": 1,
+        "default": 0.72
+      },
+      {
+        "key": "v5_pan",
+        "name": "CongaM Pan",
+        "type": "float",
+        "min": -1,
+        "max": 1,
+        "default": 0
+      },
+      {
+        "key": "v5_tone",
+        "name": "CongaM Tone",
+        "type": "float",
+        "min": 0.5,
+        "max": 2,
+        "default": 1
+      },
+      {
+        "key": "v5_decay",
+        "name": "CongaM Decay",
+        "type": "float",
+        "min": 0.3,
+        "max": 3,
+        "default": 1
+      },
+      {
+        "key": "v6_level",
+        "name": "CongaH Level",
+        "type": "float",
+        "min": 0,
+        "max": 1,
+        "default": 0.72
+      },
+      {
+        "key": "v6_pan",
+        "name": "CongaH Pan",
+        "type": "float",
+        "min": -1,
+        "max": 1,
+        "default": 0
+      },
+      {
+        "key": "v6_tone",
+        "name": "CongaH Tone",
+        "type": "float",
+        "min": 0.5,
+        "max": 2,
+        "default": 1
+      },
+      {
+        "key": "v6_decay",
+        "name": "CongaH Decay",
+        "type": "float",
+        "min": 0.3,
+        "max": 3,
+        "default": 1
+      },
+      {
+        "key": "v7_level",
+        "name": "Bell Level",
+        "type": "float",
+        "min": 0,
+        "max": 1,
+        "default": 0.72
+      },
+      {
+        "key": "v7_pan",
+        "name": "Bell Pan",
+        "type": "float",
+        "min": -1,
+        "max": 1,
+        "default": 0
+      },
+      {
+        "key": "v7_tone",
+        "name": "Bell Tone",
+        "type": "float",
+        "min": 0.5,
+        "max": 2,
+        "default": 1
+      },
+      {
+        "key": "v7_decay",
+        "name": "Bell Decay",
+        "type": "float",
+        "min": 0.3,
+        "max": 3,
+        "default": 1
+      },
+      {
+        "key": "v8_level",
+        "name": "Claves Level",
+        "type": "float",
+        "min": 0,
+        "max": 1,
+        "default": 0.72
+      },
+      {
+        "key": "v8_pan",
+        "name": "Claves Pan",
+        "type": "float",
+        "min": -1,
+        "max": 1,
+        "default": 0
+      },
+      {
+        "key": "v8_tone",
+        "name": "Claves Tone",
+        "type": "float",
+        "min": 0.5,
+        "max": 2,
+        "default": 1
+      },
+      {
+        "key": "v8_decay",
+        "name": "Claves Decay",
+        "type": "float",
+        "min": 0.3,
+        "max": 3,
+        "default": 1
+      },
+      {
+        "key": "v9_level",
+        "name": "Rim Level",
+        "type": "float",
+        "min": 0,
+        "max": 1,
+        "default": 0.72
+      },
+      {
+        "key": "v9_pan",
+        "name": "Rim Pan",
+        "type": "float",
+        "min": -1,
+        "max": 1,
+        "default": 0
+      },
+      {
+        "key": "v9_tone",
+        "name": "Rim Tone",
+        "type": "float",
+        "min": 0.5,
+        "max": 2,
+        "default": 1
+      },
+      {
+        "key": "v9_decay",
+        "name": "Rim Decay",
+        "type": "float",
+        "min": 0.3,
+        "max": 3,
+        "default": 1
+      },
+      {
+        "key": "v10_level",
+        "name": "Cymbal Level",
+        "type": "float",
+        "min": 0,
+        "max": 1,
+        "default": 0.72
+      },
+      {
+        "key": "v10_pan",
+        "name": "Cymbal Pan",
+        "type": "float",
+        "min": -1,
+        "max": 1,
+        "default": 0
+      },
+      {
+        "key": "v10_tone",
+        "name": "Cymbal Tone",
+        "type": "float",
+        "min": 0.5,
+        "max": 2,
+        "default": 1
+      },
+      {
+        "key": "v10_decay",
+        "name": "Cymbal Decay",
+        "type": "float",
+        "min": 0.3,
+        "max": 3,
+        "default": 1
+      },
+      {
+        "key": "v11_level",
+        "name": "Closed Level",
+        "type": "float",
+        "min": 0,
+        "max": 1,
+        "default": 0.72
+      },
+      {
+        "key": "v11_pan",
+        "name": "Closed Pan",
+        "type": "float",
+        "min": -1,
+        "max": 1,
+        "default": 0
+      },
+      {
+        "key": "v11_tone",
+        "name": "Closed Tone",
+        "type": "float",
+        "min": 0.5,
+        "max": 2,
+        "default": 1
+      },
+      {
+        "key": "v11_decay",
+        "name": "Closed Decay",
+        "type": "float",
+        "min": 0.3,
+        "max": 3,
+        "default": 1
+      },
+      {
+        "key": "v12_level",
+        "name": "Open Level",
+        "type": "float",
+        "min": 0,
+        "max": 1,
+        "default": 0.72
+      },
+      {
+        "key": "v12_pan",
+        "name": "Open Pan",
+        "type": "float",
+        "min": -1,
+        "max": 1,
+        "default": 0
+      },
+      {
+        "key": "v12_tone",
+        "name": "Open Tone",
+        "type": "float",
+        "min": 0.5,
+        "max": 2,
+        "default": 1
+      },
+      {
+        "key": "v12_decay",
+        "name": "Open Decay",
+        "type": "float",
+        "min": 0.3,
+        "max": 3,
+        "default": 1
+      },
+      {
+        "key": "v13_level",
+        "name": "Clap Level",
+        "type": "float",
+        "min": 0,
+        "max": 1,
+        "default": 0.72
+      },
+      {
+        "key": "v13_pan",
+        "name": "Clap Pan",
+        "type": "float",
+        "min": -1,
+        "max": 1,
+        "default": 0
+      },
+      {
+        "key": "v13_tone",
+        "name": "Clap Tone",
+        "type": "float",
+        "min": 0.5,
+        "max": 2,
+        "default": 1
+      },
+      {
+        "key": "v13_decay",
+        "name": "Clap Decay",
+        "type": "float",
+        "min": 0.3,
+        "max": 3,
+        "default": 1
+      },
+      {
+        "key": "modern",
+        "name": "CR-8000",
+        "type": "int",
+        "min": 0,
+        "max": 1,
+        "default": 1
+      },
+      {
+        "key": "play",
+        "name": "Sequencer",
+        "type": "int",
+        "min": 0,
+        "max": 1,
+        "default": 0
+      },
+      {
+        "key": "pattern",
+        "name": "Pattern",
+        "type": "int",
+        "min": 1,
+        "max": 5,
+        "default": 1
+      },
+      {
+        "key": "tempo",
+        "name": "Tempo",
+        "type": "float",
+        "min": 33,
+        "max": 375,
+        "default": 116
+      },
+      {
+        "key": "swing",
+        "name": "Swing",
+        "type": "float",
+        "min": 0,
+        "max": 0.4,
+        "default": 0.08
+      },
+      {
+        "key": "tolerance",
+        "name": "Tolerance",
+        "type": "float",
+        "min": 0,
+        "max": 1,
+        "default": 0
+      },
+      {
+        "key": "age",
+        "name": "Age",
+        "type": "float",
+        "min": 0,
+        "max": 1,
+        "default": 0
+      },
+      {
+        "key": "hum",
+        "name": "Hum",
+        "type": "float",
+        "min": 0,
+        "max": 1,
+        "default": 0
+      },
+      {
+        "key": "supply",
+        "name": "Supply",
+        "type": "float",
+        "min": 0,
+        "max": 1,
+        "default": 0
+      }
+    ],
+    "ui_hierarchy": {
+      "pad_layout": "drums",
+      "focus_param": "cur_voice",
+      "levels": {
+        "root": {
+          "knobs": [
+            "play",
+            "pattern",
+            "tempo",
+            "swing",
+            "tolerance",
+            "age",
+            "hum",
+            "supply"
+          ],
+          "params": [
+            {
+              "key": "modern"
+            },
+            {
+              "key": "play"
+            },
+            {
+              "key": "pattern"
+            },
+            {
+              "key": "tempo"
+            },
+            {
+              "key": "swing"
+            },
+            {
+              "key": "tolerance"
+            },
+            {
+              "key": "age"
+            },
+            {
+              "key": "hum"
+            },
+            {
+              "key": "supply"
+            },
+            {
+              "level": "drum0",
+              "label": "Bass"
+            },
+            {
+              "level": "drum1",
+              "label": "Snare"
+            },
+            {
+              "level": "drum2",
+              "label": "Tom-L"
+            },
+            {
+              "level": "drum3",
+              "label": "Tom-H"
+            },
+            {
+              "level": "drum4",
+              "label": "CongaL"
+            },
+            {
+              "level": "drum5",
+              "label": "CongaM"
+            },
+            {
+              "level": "drum6",
+              "label": "CongaH"
+            },
+            {
+              "level": "drum7",
+              "label": "Bell"
+            },
+            {
+              "level": "drum8",
+              "label": "Claves"
+            },
+            {
+              "level": "drum9",
+              "label": "Rim"
+            },
+            {
+              "level": "drum10",
+              "label": "Cymbal"
+            },
+            {
+              "level": "drum11",
+              "label": "Closed"
+            },
+            {
+              "level": "drum12",
+              "label": "Open"
+            },
+            {
+              "level": "drum13",
+              "label": "Clap"
+            }
+          ]
+        },
+        "drum0": {
+          "name": "Bass",
+          "note": 36,
+          "knobs": [
+            "v0_level",
+            "v0_pan",
+            "v0_tone",
+            "v0_decay"
+          ],
+          "params": [
+            {
+              "key": "v0_level"
+            },
+            {
+              "key": "v0_pan"
+            },
+            {
+              "key": "v0_tone"
+            },
+            {
+              "key": "v0_decay"
+            }
+          ]
+        },
+        "drum1": {
+          "name": "Snare",
+          "note": 38,
+          "knobs": [
+            "v1_level",
+            "v1_pan",
+            "v1_tone",
+            "v1_decay"
+          ],
+          "params": [
+            {
+              "key": "v1_level"
+            },
+            {
+              "key": "v1_pan"
+            },
+            {
+              "key": "v1_tone"
+            },
+            {
+              "key": "v1_decay"
+            }
+          ]
+        },
+        "drum2": {
+          "name": "Tom-L",
+          "note": 45,
+          "knobs": [
+            "v2_level",
+            "v2_pan",
+            "v2_tone",
+            "v2_decay"
+          ],
+          "params": [
+            {
+              "key": "v2_level"
+            },
+            {
+              "key": "v2_pan"
+            },
+            {
+              "key": "v2_tone"
+            },
+            {
+              "key": "v2_decay"
+            }
+          ]
+        },
+        "drum3": {
+          "name": "Tom-H",
+          "note": 50,
+          "knobs": [
+            "v3_level",
+            "v3_pan",
+            "v3_tone",
+            "v3_decay"
+          ],
+          "params": [
+            {
+              "key": "v3_level"
+            },
+            {
+              "key": "v3_pan"
+            },
+            {
+              "key": "v3_tone"
+            },
+            {
+              "key": "v3_decay"
+            }
+          ]
+        },
+        "drum4": {
+          "name": "CongaL",
+          "note": 64,
+          "knobs": [
+            "v4_level",
+            "v4_pan",
+            "v4_tone",
+            "v4_decay"
+          ],
+          "params": [
+            {
+              "key": "v4_level"
+            },
+            {
+              "key": "v4_pan"
+            },
+            {
+              "key": "v4_tone"
+            },
+            {
+              "key": "v4_decay"
+            }
+          ]
+        },
+        "drum5": {
+          "name": "CongaM",
+          "note": 63,
+          "knobs": [
+            "v5_level",
+            "v5_pan",
+            "v5_tone",
+            "v5_decay"
+          ],
+          "params": [
+            {
+              "key": "v5_level"
+            },
+            {
+              "key": "v5_pan"
+            },
+            {
+              "key": "v5_tone"
+            },
+            {
+              "key": "v5_decay"
+            }
+          ]
+        },
+        "drum6": {
+          "name": "CongaH",
+          "note": 62,
+          "knobs": [
+            "v6_level",
+            "v6_pan",
+            "v6_tone",
+            "v6_decay"
+          ],
+          "params": [
+            {
+              "key": "v6_level"
+            },
+            {
+              "key": "v6_pan"
+            },
+            {
+              "key": "v6_tone"
+            },
+            {
+              "key": "v6_decay"
+            }
+          ]
+        },
+        "drum7": {
+          "name": "Bell",
+          "note": 56,
+          "knobs": [
+            "v7_level",
+            "v7_pan",
+            "v7_tone",
+            "v7_decay"
+          ],
+          "params": [
+            {
+              "key": "v7_level"
+            },
+            {
+              "key": "v7_pan"
+            },
+            {
+              "key": "v7_tone"
+            },
+            {
+              "key": "v7_decay"
+            }
+          ]
+        },
+        "drum8": {
+          "name": "Claves",
+          "note": 75,
+          "knobs": [
+            "v8_level",
+            "v8_pan",
+            "v8_tone",
+            "v8_decay"
+          ],
+          "params": [
+            {
+              "key": "v8_level"
+            },
+            {
+              "key": "v8_pan"
+            },
+            {
+              "key": "v8_tone"
+            },
+            {
+              "key": "v8_decay"
+            }
+          ]
+        },
+        "drum9": {
+          "name": "Rim",
+          "note": 37,
+          "knobs": [
+            "v9_level",
+            "v9_pan",
+            "v9_tone",
+            "v9_decay"
+          ],
+          "params": [
+            {
+              "key": "v9_level"
+            },
+            {
+              "key": "v9_pan"
+            },
+            {
+              "key": "v9_tone"
+            },
+            {
+              "key": "v9_decay"
+            }
+          ]
+        },
+        "drum10": {
+          "name": "Cymbal",
+          "note": 49,
+          "knobs": [
+            "v10_level",
+            "v10_pan",
+            "v10_tone",
+            "v10_decay"
+          ],
+          "params": [
+            {
+              "key": "v10_level"
+            },
+            {
+              "key": "v10_pan"
+            },
+            {
+              "key": "v10_tone"
+            },
+            {
+              "key": "v10_decay"
+            }
+          ]
+        },
+        "drum11": {
+          "name": "Closed",
+          "note": 42,
+          "knobs": [
+            "v11_level",
+            "v11_pan",
+            "v11_tone",
+            "v11_decay"
+          ],
+          "params": [
+            {
+              "key": "v11_level"
+            },
+            {
+              "key": "v11_pan"
+            },
+            {
+              "key": "v11_tone"
+            },
+            {
+              "key": "v11_decay"
+            }
+          ]
+        },
+        "drum12": {
+          "name": "Open",
+          "note": 46,
+          "knobs": [
+            "v12_level",
+            "v12_pan",
+            "v12_tone",
+            "v12_decay"
+          ],
+          "params": [
+            {
+              "key": "v12_level"
+            },
+            {
+              "key": "v12_pan"
+            },
+            {
+              "key": "v12_tone"
+            },
+            {
+              "key": "v12_decay"
+            }
+          ]
+        },
+        "drum13": {
+          "name": "Clap",
+          "note": 39,
+          "knobs": [
+            "v13_level",
+            "v13_pan",
+            "v13_tone",
+            "v13_decay"
+          ],
+          "params": [
+            {
+              "key": "v13_level"
+            },
+            {
+              "key": "v13_pan"
+            },
+            {
+              "key": "v13_tone"
+            },
+            {
+              "key": "v13_decay"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

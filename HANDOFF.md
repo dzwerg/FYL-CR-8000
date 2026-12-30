@@ -38,3 +38,7 @@ Host-Sync und Song bleiben offen. JACK nicht im Host geprüft.
 Pages liefert HTTP 200. Windows-Build 163452659663 erfolgreich (kein Hosttest).
 Mac-Job 163452659930 scheiterte an -fno-gnu-unique durch DPF-Erkennung
 mit zwei -arch-Flags. CLANG und MACOS nun explizit gesetzt. CI-Nachweis offen.
+
+Move: Schwung Sound Generator v2 ohne eigene Grafik, 16 vorab reservierte Instanzen,
+65 Parameter, Fokus per Schlag und serialisierter Zustand. Hosttest auf x86_64
+plus ARM64 ELF-Prüfung, kein Move-Gerätetest. sh move/build.sh mit Zig 0.13.

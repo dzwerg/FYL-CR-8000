@@ -10,3 +10,9 @@ Native Builds verwenden DISTRHO DPF b2db699be0a10fb06690313ac5e097bfb4fe5d66
 JACK ist eine externe Laufzeitbibliothek für den Standalone-Build.
 Zig 0.13, GNU C++, Chromium/Playwright, Pedalboard, pluginval und
 clap-validator sind separate Build- bzw. Prüfwerkzeuge und werden nicht ausgeliefert.
+
+Schwung-Header move/plugin_api_v1.h aus dzwerg/schwung
+041be7666ac4af27afc825a70586c61ac8870213, MIT (notices/Schwung).
+Die native MPC-Anbindung verwendet das inMusic MPC Plugin Builder SDK
+0e1866d2bb7d7527b4a1bde532aa754516bd0544, MIT (notices/MPC-SDK).
+Keine GPL-Quellen von analogBEAST-MPC übernommen.

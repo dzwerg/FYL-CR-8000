@@ -1,3 +1,7 @@
 /DPF
 /bin/
 /build/
+/mpc/build/
+/mpc/dist/
+/mpc/release/
+/mpc/.sdk-tools/
