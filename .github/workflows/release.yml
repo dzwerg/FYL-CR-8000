@@ -1,0 +1,89 @@
+name: Verified desktop preview
+on:
+  workflow_dispatch:
+    inputs:
+      desktop:
+        description: Desktop candidates run ID
+        required: true
+      linux:
+        description: FYL builds run ID
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require matching successful main builds
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DESKTOP: ${{ inputs.desktop }}
+          LINUX: ${{ inputs.linux }}
+        run: |
+          set -eu
+          test "$GITHUB_REF" = refs/heads/main
+          [[ "$DESKTOP" =~ ^[0-9]+$ && "$LINUX" =~ ^[0-9]+$ ]]
+          for item in "$DESKTOP:desktop" "$LINUX:build"; do
+            id=${item%:*}
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id" > /tmp/run.json
+            jq -e --arg path ".github/workflows/${item#*:}.yml" --arg repo "$GITHUB_REPOSITORY" '
+              .path==$path and .head_branch=="main" and .event=="push" and
+              .head_repository.full_name==$repo and .conclusion=="success"' /tmp/run.json
+            sha=$(jq -r .head_sha /tmp/run.json)
+            git fetch --depth=1 origin "$sha"
+            git diff --exit-code "$sha" HEAD -- . ':!.github/workflows/release.yml'
+          done
+          gh run download "$DESKTOP" -n mac-development -D mac
+          gh run download "$DESKTOP" -n windows-development -D win
+          gh run download "$LINUX" -n linux-development -D linux
+      - name: Validate the Linux editor bundles
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth libwebkit2gtk-4.1-0 libsdl2-2.0-0
+          curl -fsSL https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Linux.zip -o pv.zip
+          curl -fsSL https://github.com/free-audio/clap-validator/releases/download/0.4.1/clap-validator-0.4.1-127-g152b982-ubuntu-22.04.zip -o cv.zip
+          echo "c01c49d8063965c4c2dea8324468336768f5c9139e0b1caebde14c2400b55352  pv.zip" | sha256sum -c -
+          echo "49edadcfb407ea0dd946ce418300e853fbd2660fa4b0d00e4f19ff8eef24ad90  cv.zip" | sha256sum -c -
+          unzip pv.zip
+          unzip cv.zip
+          tar xf clap-validator*.tar.gz
+          chmod +x pluginval clap-validator linux/bin/editor/FYL-CR-8000
+          ./clap-validator validate "$PWD/linux/bin/editor/FYL-CR-8000.clap/FYL-CR-8000.clap"
+          xvfb-run -a ./pluginval --strictness-level 5 --validate "$PWD/linux/bin/editor/FYL-CR-8000.vst3" 2>&1 | tee validation.log
+          grep -q '^SUCCESS' validation.log
+          ! grep -q 'webview client side failed' validation.log
+      - name: Package only validated components
+        run: |
+          set -eu
+          mkdir out
+          tar xzf mac/mac-development.tar.gz -C mac
+          for os in mac win linux; do
+            cp -R notices README.md LICENSES.md "$os/bin/editor/"
+          done
+          (cd mac/bin/editor && test -d FYL-CR-8000.component && test -d FYL-CR-8000.vst3 && zip -qr ../../../out/FYL-mac-universal.zip *.component *.vst3 notices *.md)
+          (cd win/bin/editor && test -d FYL-CR-8000.vst3 && zip -qr ../../../out/FYL-windows-x64.zip *.vst3 notices *.md)
+          (cd linux/bin/editor && tar czf ../../../out/FYL-linux-x64.tar.gz FYL-CR-8000 resources *.vst3 *.clap notices *.md)
+          zip -qr out/FYL-web.zip web README.md LICENSES.md
+          (cd out && sha256sum FYL-* > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-preview
+          path: out/
+  publish:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-preview
+          path: out
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd out
+          sha256sum -c SHA256SUMS
+          gh release create v0.3.0-alpha.1 --repo "$GITHUB_REPOSITORY" --prerelease --target "$GITHUB_SHA" --title 'FYL CR-8000 · 0.3.0 Alpha 1' --notes 'Web, Windows VST3, Mac Universal VST3/AUv2 und Linux CLAP/VST3/Standalone. Entwicklungsstand mit WebView-Editor. Auf Mac lokal signiert, nicht notarisiert. Linux benötigt WebKitGTK. Song und Fill-Rücksprung benötigen das geöffnete Editorfenster. DPF-Warnungen beim Entladen und CLAP-Warnung zu ungültigem Zustand bekannt. Kein Hardware-Release.' FYL-* SHA256SUMS
