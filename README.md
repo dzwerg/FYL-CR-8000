@@ -123,3 +123,12 @@ Bereits belegte Noten werden getauscht. Undo macht den Tausch rückgängig.
 Die Zuordnung gehört zum Preset und wird für MIDI-Dateien verwendet.
 24 und 25 sind beim Lernen für Intro und Fill gesperrt. Bei Web-Presets
 mit diesen Noten haben im laufenden Sequencer Intro und Fill Vorrang.
+
+### MIDI-Clock im Linux-CLAP ab dem Entwicklungsstand
+
+Der Sync-Schalter wechselt zwischen internem Tempo („DAW off“), DAW,
+Clock In und Clock Out. Mit Start den Sequencer aktivieren. Clock In
+erwartet sechs Pulse pro Sechzehntel und folgt MIDI Start, Stop und
+Continue. Clock Out sendet Start, 24 Pulse pro Viertelnote und Stop.
+Der Host muss MIDI-Echtzeitnachrichten weiterleiten. Bei gleichzeitiger
+Automation hat DAW-Sync Vorrang. Für VST3 und AU den DAW-Modus verwenden.

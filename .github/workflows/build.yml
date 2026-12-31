@@ -25,7 +25,9 @@ jobs:
           make -C native EDITOR_WEB=1 HAVE_RTAUDIO=false -j3 all
           python native/editor.py
           build/cltest bin/editor/FYL-CR-8000.clap/FYL-CR-8000.clap
-          python -m pip install pillow
+          python -m pip install pillow playwright
+          python -m playwright install --with-deps chromium
+          python native/test_editor.py
           SDL_AUDIODRIVER=dummy xvfb-run -a python native/standalone_test.py
       - uses: actions/upload-artifact@v4
         with:

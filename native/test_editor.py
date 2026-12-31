@@ -53,4 +53,15 @@ with sync_playwright() as pw:
     p.click('#pads button')
     assert p.evaluate('notes.at(-2)[0]===81 && values[262]===36')
     assert p.evaluate('document.documentElement.scrollHeight<=680')
+    clap=Path("bin/editor/FYL-CR-8000.clap/resources/index.html")
+    if clap.exists():
+        p.set_content(clap.read_text())
+        p.click('#sync')
+        p.click('#sync')
+        assert p.inner_text('#sync')=='Clock In'
+        assert p.evaluate('values[277]===1 && values[261]===0')
+        p.click('#sync')
+        assert p.evaluate('values[277]===2')
+        p.click('#sync')
+        assert p.evaluate('values[277]===0')
     print("Editor bridge OK")

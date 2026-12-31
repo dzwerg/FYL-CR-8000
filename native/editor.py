@@ -38,4 +38,6 @@ for bundle in ['FYL-CR-8000.vst3/Contents/Resources','FYL-CR-8000.clap/resources
     path=Path('bin/editor')/bundle
     if not path.parent.is_dir(): continue
     path.mkdir(exist_ok=True)
-    (path/'index.html').write_text(html, encoding="utf-8")
+    clock='true' if '.clap/' in bundle else 'false'
+    page=html.replace('<html ', f'<html data-clock="{clock}" ', 1)
+    (path/'index.html').write_text(page, encoding="utf-8")

@@ -1,12 +1,17 @@
 // DPF owns audio. WASM is used only for offline export and the factory table.
-let applying = false, hostSync=false;
+const allowClock=document.documentElement.dataset.clock==="true";
+let applying = false, hostSync=false, clockMode=0;
 function displaySync(){
-  $("sync").textContent=hostSync?"DAW on":"DAW off";
-  $("sync").classList.toggle("on",hostSync);
+  $("sync").textContent=hostSync?"DAW on":["DAW off","Clock In","Clock Out"][clockMode];
+  $("sync").classList.toggle("on",hostSync || clockMode!==0);
 }
 displaySync();
 $("sync").onclick=()=>{
-  hostSync=!hostSync;
+  if(hostSync){
+    hostSync=false;
+    clockMode=allowClock?1:0;
+  }else if(clockMode)clockMode=(clockMode+1)%3;
+  else hostSync=true;
   displaySync();
   flush();
 };
@@ -26,6 +31,7 @@ function snapshot() {
   for(let i=0;i<32;i++)values.push((sequence[i]??0)+1);
   values[261]=+hostSync;
   values.push(...s.notes);
+  values[277]=clockMode;
   return values;
 }
 let last = snapshot();
@@ -54,6 +60,11 @@ const update = flush;
 async function audio() {}
 let pendingDraw=false;
 window.parameterChanged = (i,value) => {
+  if(i===277){
+    clockMode=last[i]=Math.round(value);
+    displaySync();
+    return;
+  }
   if(i===276){
     if(!learning || selected>=14)return;
     const n=Math.round(value)&127;
