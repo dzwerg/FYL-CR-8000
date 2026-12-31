@@ -120,3 +120,12 @@ Note, Velocity null und Wiederholung. Chromium mit DPF-Testbrücke prüft
 Notentausch, Undo, reservierte Tasten und vom Host geänderte Zuordnung.
 DSP-Tests, pluginval Stufe 5 und CLAP-Validator bestanden (1 Warnung, 10
 übersprungen). Kein physisches MIDI-Gerät getestet. Nächster Schritt Clock.
+
+MIDI-Clock (277, aus/ein/ausgehend) im Linux-CLAP-Testhost mit beiden
+Plugin-Builds geprüft. Eingang Start, Stop, Continue, 192 Pulse bis zum
+Patternwechsel, Anschlag ab Frame 37. Ausgang bei 48 kHz und 120 BPM:
+Start und 48 Pulse mit 1000 Frames Abstand, Stop nach einer Sekunde.
+CLAP-Validator 33 bestanden, 1 Warnung, 10 übersprungen. VST3 pluginval
+Stufe 5 bestanden. Nur der CLAP-Editor bietet Clock In/Out an. Der
+DPF-VST3-Adapter überträgt keine MIDI-Realtime-Bytes. AU und Standalone
+benötigen noch Routingtests. Keine physische Verbindung getestet.

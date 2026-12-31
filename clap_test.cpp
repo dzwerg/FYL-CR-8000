@@ -65,7 +65,7 @@ int main(int argc, char **argv) {
   // Exercise real CLAP parameter IDs, independent of plugin enumeration order.
   auto params = static_cast<const clap_plugin_params_t *>(
       p->get_extension(p, CLAP_EXT_PARAMS));
-  assert(params && params->count(p) == 277);
+  assert(params && params->count(p) == 278);
   auto set = [&](unsigned index, double value) {
     clap_param_info_t info{};
     assert(params->get_info(p, index, &info));
@@ -197,6 +197,63 @@ int main(int argc, char **argv) {
   assert((learned & 127) == 81 && render(2) > 0);
   assert(strike(81, 100) != learned);
   set(262, 36);
+  q.transport = nullptr;
+  set(277, 1);
+  set(57, 1);
+  auto message = [&](int status) {
+    ev.data[0] = status;
+    ev.header.time = 37;
+    in.ctx = &ev;
+    assert(p->process(p, &q) != CLAP_PROCESS_ERROR);
+  };
+  render(800);
+  assert(current() == 1);
+  message(0xfa);
+  for (int k = 0; k < 192; k++)
+    message(0xf8);
+  assert(current() == 1);
+  message(0xfc);
+  message(0xf8);
+  assert(current() == 1);
+  message(0xfb);
+  message(0xf8);
+  assert(current() == 2);
+  for (int i = 0; i < 37; i++)
+    assert(a[i] == 0);
+  assert(render(2) > 0);
+  message(0xfa);
+  assert(current() == 1);
+  set(57, 0);
+  struct Trace {
+    unsigned frame = 0, ticks = 0, starts = 0, stops = 0;
+  } trace;
+  events.ctx = &trace;
+  events.try_push = [](const clap_output_events_t *out,
+                       const clap_event_header_t *h) {
+    if (h->type != CLAP_EVENT_MIDI)
+      return true;
+    auto &t = *static_cast<Trace *>(out->ctx);
+    auto status = reinterpret_cast<const clap_event_midi_t *>(h)->data[0];
+    if (status == 0xfa) {
+      assert(t.frame + h->time == 0);
+      t.starts++;
+    } else if (status == 0xfc) {
+      assert(t.frame + h->time == 48000);
+      t.stops++;
+    } else {
+      assert(status == 0xf8 && t.frame + h->time == 1000 * t.ticks);
+      t.ticks++;
+    }
+    return true;
+  };
+  set(59, 120);
+  set(277, 2);
+  set(57, 1);
+  for (; trace.frame < 48000; trace.frame += 128)
+    render(1);
+  set(57, 0);
+  render(2);
+  assert(trace.starts == 1 && trace.ticks == 48 && trace.stops == 1);
   p->stop_processing(p);
   p->deactivate(p);
   p->destroy(p);

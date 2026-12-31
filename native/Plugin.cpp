@@ -24,8 +24,48 @@ class FYL : public Plugin, private Instrument {
     HostSync,
     NoteMap,
     NoteEvent = NoteMap + 14,
+    MidiClock,
     Count
   };
+  int clockMode = 0;
+  bool paused = false, sending = false;
+  double untilPulse = 0;
+  void realtime(uint32_t frame, unsigned char status) {
+    MidiEvent msg{};
+    msg.frame = frame;
+    msg.size = 1;
+    msg.data[0] = status;
+    writeMidiEvent(msg);
+  }
+  void nextPattern() {
+    if (!variation && !song)
+      return;
+    if (!variation)
+      cursor = (cursor + 1) % length;
+    variation = false;
+    selectBank(song ? int(order[cursor]) : bank);
+  }
+  void incoming(unsigned char status) {
+    switch (status) {
+    case 0xfa:
+      restart();
+      e.start();
+      paused = false;
+      break;
+    case 0xfb:
+      paused = false;
+      break;
+    case 0xfc:
+      paused = true;
+      break;
+    case 0xf8:
+      if (!paused) {
+        if (!e.ticks && e.step == 31)
+          nextPattern();
+        e.pulse();
+      }
+    }
+  }
   int mapping[14]{}, noteEvent = 0;
   bool follow = false, rolling = false;
   double expected = -1, lastTempo = 0;
@@ -113,6 +153,13 @@ public:
   const char *getLicense() const override { return "Freeware"; }
   uint32_t getVersion() const override { return d_version(0, 3, 0); }
   void initParameter(uint32_t i, Parameter &p) override {
+    if (i == MidiClock) {
+      p.name = p.symbol = "MidiClock";
+      p.hints = kParameterIsInteger | kParameterIsAutomatable;
+      p.ranges.min = p.ranges.def = 0;
+      p.ranges.max = 2;
+      return;
+    }
     if (i >= NoteMap) {
       char key[32];
       snprintf(key, sizeof key, "midi_note_%u", i - NoteMap + 1);
@@ -197,6 +244,8 @@ public:
   float getParameterValue(uint32_t i) const override {
     if (i >= Count)
       return 0;
+    if (i == MidiClock)
+      return clockMode;
     if (i == NoteEvent)
       return noteEvent;
     if (i >= NoteMap)
@@ -232,6 +281,17 @@ public:
                         : c.length;
   }
   void setParameterValue(uint32_t i, float x) override {
+    if (i == MidiClock) {
+      if (x >= 0 && x <= 2 && int(x + .5f) != clockMode) {
+        clockMode = int(x + .5f);
+        paused = false;
+        if (!follow && e.playing) {
+          restart();
+          e.start();
+        }
+      }
+      return;
+    }
     if (i >= NoteMap) {
       if (i < NoteEvent && x >= 0 && x <= 127)
         mapping[i - NoteMap] = int(x + .5f);
@@ -279,12 +339,14 @@ public:
     if (i == Pattern)
       selectBank(variation || song ? current : bank);
     if (i == Play && playing != e.playing) {
+      paused = false;
       rolling = false;
       restart();
     }
   }
   void activate() override {
     rolling = false;
+    paused = sending = false;
     e.sr = getSampleRate();
     restart();
     if (e.playing)
@@ -300,10 +362,19 @@ public:
     const bool armed = e.playing;
     if (follow && armed)
       syncBlock(frames);
+    e.external = !follow && clockMode == 1;
+    const bool output = !follow && clockMode == 2 && armed;
+    if (frames && output != sending) {
+      realtime(0, output ? 0xfa : 0xfc);
+      sending = output;
+      untilPulse = 0;
+    }
     uint32_t j = 0;
     for (uint32_t f = 0; f < frames; f++) {
       while (j < count && events[j].frame <= f) {
         auto &m = events[j++];
+        if (e.external && armed && m.size)
+          incoming(m.data[0]);
         if (m.size == 3 && (m.data[0] & 240) == 144 && m.data[2]) {
           if (e.playing && (m.data[1] == 24 || m.data[1] == 25)) {
             variation = true;
@@ -320,13 +391,15 @@ public:
           }
         }
       }
-      if (e.playing && e.step == 31 && e.remaining <= 0 &&
-          (variation || song)) {
-        if (!variation)
-          cursor = (cursor + 1) % length;
-        variation = false;
-        selectBank(song ? int(order[cursor]) : bank);
+      if (output) {
+        if (untilPulse <= 0) {
+          realtime(f, 0xf8);
+          untilPulse += e.sr * 60.0 / (24 * e.bpm);
+        }
+        untilPulse--;
       }
+      if (!e.external && e.playing && e.step == 31 && e.remaining <= 0)
+        nextPattern();
       e.sample(out[0][f], out[1][f]);
     }
     e.playing = armed;
