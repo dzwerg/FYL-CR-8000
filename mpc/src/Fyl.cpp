@@ -3,12 +3,12 @@
 struct Fyl : mpc::Plugin {
   Instrument kit;
   std::atomic<unsigned> taps{0};
-  std::atomic<bool> dirty{true};
+  std::atomic<unsigned> dirty{0xffff};
   void parameterChanged(int i, float v) override {
     if (i >= 65 && i < 79 && v > .5f)
       taps.fetch_or(1u << (i - 65));
-    if (i >= 79 || i == 58)
-      dirty.store(true);
+    if (i >= 79)
+      dirty.fetch_or(1u << (((i - 79) / 32) % 16));
   }
   static mpc::PluginInfo info() {
     mpc::PluginInfo i;
@@ -30,13 +30,16 @@ struct Fyl : mpc::Plugin {
       pad.automatable = false;
       addParam(pad);
     }
-    for (int row = 0; row < 16; row++)
-      for (int j = 0; j < 32; j++) {
-        std::string id =
-            "r" + std::to_string(row + 1) + "s" + std::to_string(j + 1);
-        addParam(
-            boolParam(id.c_str(), id.c_str(), (factoryRow(0, row) >> j) & 1));
-      }
+    for (int bank = 0; bank < 5; bank++)
+      for (int row = 0; row < 16; row++)
+        for (int j = 0; j < 32; j++) {
+          std::string id =
+              "r" + std::to_string(row + 1) + "s" + std::to_string(j + 1);
+          if (bank)
+            id = "b" + std::to_string(bank + 1) + id;
+          addParam(boolParam(id.c_str(), id.c_str(),
+                             (factoryRow(bank, row) >> j) & 1));
+        }
   }
   void prepare(double sr, int) override {
     kit.e.sr = sr;
@@ -45,13 +48,19 @@ struct Fyl : mpc::Plugin {
       kit.e.start();
   }
   void process(mpc::ProcessContext &ctx) override {
+    const int previous = kit.bank;
     for (int i = 0; i < 65; i++)
       kit.set(i, get(i));
-    if (kit.bank == 0 && dirty.exchange(false)) {
+    unsigned rows = dirty.exchange(0);
+    if (previous != kit.bank)
+      rows = 0xffff;
+    if (rows) {
       for (int row = 0; row < 16; row++) {
+        if (!(rows & (1u << row)))
+          continue;
         unsigned bits = 0;
         for (int step = 0; step < 32; step++)
-          if (getNormalised(79 + 32 * row + step) > .5f)
+          if (getNormalised(79 + 512 * kit.bank + 32 * row + step) > .5f)
             bits |= 1u << step;
         kit.e.pattern[row] = bits;
       }

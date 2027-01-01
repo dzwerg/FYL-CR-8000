@@ -129,3 +129,11 @@ CLAP-Validator 33 bestanden, 1 Warnung, 10 übersprungen. VST3 pluginval
 Stufe 5 bestanden. Nur der CLAP-Editor bietet Clock In/Out an. Der
 DPF-VST3-Adapter überträgt keine MIDI-Realtime-Bytes. AU und Standalone
 benötigen noch Routingtests. Keine physische Verbindung getestet.
+
+MPC STEPS nach 0.3.0-alpha.1. Fünf Bänke mit je 16 × 32 Schaltern,
+bestehende IDs für Bank 1 unverändert. Der Audiopfad übernimmt geänderte
+Zeilen einzeln, beim Bankwechsel alle 16. SDK-State-Rundlauf mit 80
+geänderten Zeilen, Live-Änderung von Flam 32 und Bankwechsel bestanden.
+Beide ARM-Binaries gebaut, SDK-Testhost 19/19, strikte Validierung sauber.
+Das Verhalten von 2639 Parametern und die Touch-Latenz auf dem Gerät sind
+offen. Weiterarbeit MPC-Songsteuerung und Move-Patternbearbeitung.
