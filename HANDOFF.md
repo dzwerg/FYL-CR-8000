@@ -137,3 +137,7 @@ geänderten Zeilen, Live-Änderung von Flam 32 und Bankwechsel bestanden.
 Beide ARM-Binaries gebaut, SDK-Testhost 19/19, strikte Validierung sauber.
 Das Verhalten von 2639 Parametern und die Touch-Latenz auf dem Gerät sind
 offen. Weiterarbeit MPC-Songsteuerung und Move-Patternbearbeitung.
+
+Die STEPS-Oberfläche filtert nach Stimme und Pattern. Der Build vergleicht
+für jede Bank alle 32 Bassdrum-Tasten im SDK-Rendering mit den Webgrafiken.
+Alle 160 Vergleiche erfolgreich. Keine Gerätefreigabe.

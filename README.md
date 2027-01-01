@@ -78,8 +78,8 @@ Hosts. Für den Standalone-Build wird JACK benötigt.
 ## Hardware-Kandidaten
 **MPC** · Der Reiter GROOVE spielt die 14 Instrumente per Fingertipp.
 KIT A–D steuern Pegel, Panorama, Ton und Decay. In STEPS eine der
-16 Spuren wählen und Pattern 1 bearbeiten, inklusive Accent und Flam.
-Pattern 2–5 sind feste Rhythmen. Die Tasten werden aus dem Web-DOM
+16 Spuren wählen und über den Pattern-Fader eine der fünf Bänke bearbeiten.
+Alle 32 Schritte inklusive Accent und Flam werden je Bank gespeichert. Die Tasten werden aus dem Web-DOM
 gerendert, die Fader und Q-Links stammen aus dem inMusic-SDK.
 Für den Build das [SDK](https://github.com/inmusic-software/mpc-plugin-builder-sdk)
 auf die Revision aus LICENSES.md setzen. MPC_SDK auf dessen absolutes Verzeichnis

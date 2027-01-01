@@ -25,7 +25,11 @@ for i in range(16):
         x,y,w,h=map(int,rects[i].split())
         children(tabs[0]).append(key(i,'ResetOnGestureEnd/Parameter '+str(65+i),
             rect=f'{x} {y+121} {w} {h}'))
-    for step in range(32):
-        children(tabs[5]).append(key(16+step,'Parameter '+str(79+32*i+step),
-            visible=[f'IndexedEnabling/{i}/16/{selector}'],name=f'row{i}step{step}'))
+    for bank in range(5):
+        for step in range(32):
+            index=79+512*bank+32*i+step
+            children(tabs[5]).append(key(16+step,f'Parameter {index}',
+                visible=[f'IndexedEnabling/{i}/16/{selector}',
+                         f'IndexedEnabling/{bank}/5/Parameter 58'],
+                name=f'bank{bank}row{i}step{step}'))
 path.write_text(dump_json(data)+'\n')

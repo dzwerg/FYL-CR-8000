@@ -20,7 +20,7 @@ with sync_playwright() as pw:
     h1{font-size:30px}section{height:120px;margin:0 0 30px;background:#1c1e1d}
     #pads button,#steps button{font-size:19px;height:59px}
     #pads,#steps{margin:8px 0}
-    </style><main><header>'''+header+'''<span>STEP EDIT · PATTERN 1</span></header>
+    </style><main><header>'''+header+'''<span>STEP EDIT · PATTERN 1–5</span></header>
     <section></section><section></section><div id="pads"></div><div id="steps"></div></main>''')
     for key,names in [('pads',labels),('steps',list(range(1,33)))]:
         p.locator('#'+key).evaluate('(el,labels)=>el.innerHTML=labels.map(x=>"<button>"+x+"</button>").join("")',names)
